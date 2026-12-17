@@ -18,12 +18,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects/paving-various",
     "/about",
     "/contact",
+    "/blog",
+    "/blog/engineering-consultancy-and-supervision-in-construction",
   ];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
-    priority: route === "" ? 1.0 : route.startsWith("/services/") || route.startsWith("/projects/") ? 0.8 : 0.6,
+    priority:
+      route === ""
+        ? 1.0
+        : route.startsWith("/services/") ||
+          route.startsWith("/projects/") ||
+          route.startsWith("/blog/")
+        ? 0.8
+        : 0.6,
   }));
 }
