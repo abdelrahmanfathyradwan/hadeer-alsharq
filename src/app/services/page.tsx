@@ -4,15 +4,14 @@ import Services from "@/components/Services";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import type { Locale } from "@/lib/translations";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "خدمات سفلتة الطرق في جدة | مقاول أسفلت معتمد - هدير الشرق",
   description:
     "نقدم خدمات سفلتة الطرق، البنية التحتية، تخطيط المواقف، وعلامات الطرق الإرشادية بأعلى معايير الجودة في جدة ومكة والطائف. اتصل بنا الآن لمعاينة مجانية.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/services",
-  },
-};
+  path: "/services",
+});
 
 export default async function ServicesPage({
   searchParams,

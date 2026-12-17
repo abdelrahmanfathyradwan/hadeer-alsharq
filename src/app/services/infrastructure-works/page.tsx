@@ -3,15 +3,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import Link from "next/link";
+import { createServiceMetadata, createServiceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createServiceMetadata({
   title: "مشاريع البنية التحتية بجدة | مقاول حفر وتأسيس شبكات - هدير الشرق",
   description:
     "أفضل مقاول بنية تحتية بجدة والمملكة. متخصصون في أعمال الحفر والردم والتمهيد، تمديد شبكات المياه، الصرف الصحي، الكهرباء وتصريف السيول للبلديات والمخططات.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/services/infrastructure-works",
-  },
-};
+  path: "/services/infrastructure-works",
+  image: "https://www.hadeer-alsharq.com/7.jpeg",
+});
 
 export default function InfrastructureWorksPage() {
   const faqList = [
@@ -29,18 +29,14 @@ export default function InfrastructureWorksPage() {
     },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqList.map((faq) => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.a,
-      },
-    })),
-  };
+  const jsonLd = createServiceJsonLd({
+    serviceName: "أعمال البنية التحتية بجدة",
+    description:
+      "أعمال الحفر والردم والتمهيد، وتمديد شبكات المياه والصرف الصحي والكهرباء وتصريف السيول في جدة.",
+    path: "/services/infrastructure-works",
+    breadcrumbName: "أعمال البنية التحتية",
+    faqList,
+  });
 
   return (
     <div className="min-h-screen bg-asphalt-950 overflow-x-hidden relative text-white">

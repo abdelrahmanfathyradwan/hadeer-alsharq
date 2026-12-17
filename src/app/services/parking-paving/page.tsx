@@ -3,15 +3,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import Link from "next/link";
+import { createServiceMetadata, createServiceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createServiceMetadata({
   title: "سفلتة مواقف السيارات بجدة | مقاول مواقف معتمد - هدير الشرق",
   description:
     "مقاول سفلتة وتخطيط مواقف سيارات بجدة. خدمات رصف مواقف المجمعات التجارية، القصور، الفلل، المصانع، والمستشفيات بأحدث المعدات والدهانات الحرارية المعتمدة.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/services/parking-paving",
-  },
-};
+  path: "/services/parking-paving",
+});
 
 export default function ParkingPavingPage() {
   const faqList = [
@@ -29,18 +28,14 @@ export default function ParkingPavingPage() {
     },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqList.map((faq) => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.a,
-      },
-    })),
-  };
+  const jsonLd = createServiceJsonLd({
+    serviceName: "سفلتة مواقف السيارات بجدة",
+    description:
+      "خدمات رصف وتخطيط مواقف السيارات للمجمعات التجارية والقصور والمصانع بأحدث المعدات والدهانات الحرارية.",
+    path: "/services/parking-paving",
+    breadcrumbName: "سفلتة مواقف السيارات",
+    faqList,
+  });
 
   return (
     <div className="min-h-screen bg-asphalt-950 overflow-x-hidden relative text-white">

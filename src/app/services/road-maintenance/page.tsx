@@ -3,15 +3,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import Link from "next/link";
+import { createServiceMetadata, createServiceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createServiceMetadata({
   title: "صيانة وإصلاح الطرق بجدة | معالجة وتجديد الأسفلت - هدير الشرق",
   description:
     "أفضل مقاول صيانة وإصلاح طرق بجدة والمملكة. خدمات معالجة تشققات الأسفلت، معالجة هبوط الشوارع، كشط الأسفلت التالف وإعادة الرصف، وصيانة البنية التحتية.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/services/road-maintenance",
-  },
-};
+  path: "/services/road-maintenance",
+});
 
 export default function RoadMaintenancePage() {
   const faqList = [
@@ -29,18 +28,14 @@ export default function RoadMaintenancePage() {
     },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqList.map((faq) => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.a,
-      },
-    })),
-  };
+  const jsonLd = createServiceJsonLd({
+    serviceName: "صيانة وإصلاح الطرق بجدة",
+    description:
+      "خدمات معالجة تشققات الأسفلت، معالجة هبوط الشوارع، كشط الأسفلت التالف وإعادة الرصف.",
+    path: "/services/road-maintenance",
+    breadcrumbName: "صيانة وإصلاح الطرق",
+    faqList,
+  });
 
   return (
     <div className="min-h-screen bg-asphalt-950 overflow-x-hidden relative text-white">

@@ -5,15 +5,14 @@ import Gallery from "@/components/Gallery";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import type { Locale } from "@/lib/translations";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "مشاريعنا في سفلتة الطرق والمقاولات بجدة - هدير الشرق",
   description:
     "شاهد معرض مشاريع سفلتة الطرق، البنية التحتية، والمواقف التي نفذتها شركة هدير الشرق للمقاولات العامة في جدة ومختلف مناطق المملكة. صور حية وتفاصيل مشاريعنا.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/projects",
-  },
-};
+  path: "/projects",
+});
 
 export default async function ProjectsPage({
   searchParams,

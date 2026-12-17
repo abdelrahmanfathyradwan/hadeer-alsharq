@@ -4,15 +4,14 @@ import About from "@/components/About";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import type { Locale } from "@/lib/translations";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "من نحن | شركة هدير الشرق للمقاولات العامة بجدة",
   description:
     "تعرف على شركة هدير الشرق للمقاولات العامة، رؤيتنا، قيمنا، وخبرتنا الطويلة الممتدة لأكثر من 15 عاماً في قطاع سفلتة الطرق والمقاولات في المملكة العربية السعودية.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/about",
-  },
-};
+  path: "/about",
+});
 
 export default async function AboutPage({
   searchParams,

@@ -25,12 +25,21 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "هدير الشرق للمقاولات العامة",
     url: "https://www.hadeer-alsharq.com",
+    images: [
+      {
+        url: "https://www.hadeer-alsharq.com/5.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "شركة هدير الشرق للمقاولات العامة وسفلتة الطرق بجدة",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "شركة أسفلت في جدة - هدير الشرق",
     description:
       "مقاول أسفلت معتمد في جدة. Road construction & asphalt paving in Jeddah.",
+    images: ["https://www.hadeer-alsharq.com/5.jpeg"],
   },
   robots: {
     index: true,
@@ -110,6 +119,60 @@ export default function RootLayout({
         ],
         "description": "أفضل مقاول أسفلت في جدة. متخصصون في سفلتة الطرق، البنية التحتية، وتخطيط المواقف بأحدث المعدات وخبرة تتجاوز 15 عاماً.",
         "priceRange": "$$",
+        "knowsAbout": [
+          "سفلتة الطرق",
+          "أعمال البنية التحتية",
+          "تخطيط المواقف والدهانات المرورية",
+          "صيانة وإصلاح الطرق",
+          "Asphalt Paving",
+          "Road Construction",
+          "Infrastructure Works"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+966565633240",
+          "contactType": "customer service",
+          "areaServed": "SA",
+          "availableLanguage": ["Arabic", "English"]
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "خدمات هدير الشرق للمقاولات العامة",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "سفلتة الطرق بجدة",
+                "url": "https://www.hadeer-alsharq.com/services/asphalt-paving"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "أعمال البنية التحتية",
+                "url": "https://www.hadeer-alsharq.com/services/infrastructure-works"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "سفلتة مواقف السيارات",
+                "url": "https://www.hadeer-alsharq.com/services/parking-paving"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "صيانة وإصلاح الطرق",
+                "url": "https://www.hadeer-alsharq.com/services/road-maintenance"
+              }
+            }
+          ]
+        },
         "sameAs": [
           "https://wa.me/966565633240"
         ]
@@ -123,78 +186,6 @@ export default function RootLayout({
           "@id": "https://www.hadeer-alsharq.com"
         },
         "inLanguage": ["ar-SA", "en-US"]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "الرئيسية",
-            "item": "https://www.hadeer-alsharq.com"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "خدماتنا",
-            "item": "https://www.hadeer-alsharq.com/services"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "مشاريعنا",
-            "item": "https://www.hadeer-alsharq.com/projects"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "من نحن",
-            "item": "https://www.hadeer-alsharq.com/about"
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "تواصل معنا",
-            "item": "https://www.hadeer-alsharq.com/contact"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "كم سعر متر الأسفلت في جدة؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "يختلف السعر بناءً على مساحة المشروع ونوع الطبقة المطلوبة (5سم أو 7سم). نحن نقدم أفضل الأسعار التنافسية في جدة مع ضمان الجودة. تواصل معنا لمعاينة الموقع وتحديد السعر النهائي."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تقومون بسفلتة مواقف السيارات الصغيرة؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم، نحن متخصصون في سفلتة كافة المساحات بدءاً من مواقف القصور والمنازل والمصانع إلى المخططات السكنية الكبرى والطرق الرئيسية."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "ما هي مدة تنفيذ مشاريع السفلتة؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعتمد المدة على حجم المشروع، ولكننا نتميز بسرعة التنفيذ مع الالتزام التام بالمواصفات الفنية. المشاريع الصغيرة قد تستغرق يوماً واحداً فقط."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل أعمالكم معتمدة من أمانة جدة؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم، كافة أعمالنا تنفذ وفق اشتراطات وكود أمانة جدة ووزارة النقل، ونستخدم مواد ومختبرات معتمدة لضمان الجودة."
-            }
-          }
-        ]
       }
     ]
   };

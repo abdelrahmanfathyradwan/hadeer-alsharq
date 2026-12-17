@@ -3,15 +3,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import Link from "next/link";
+import { createServiceMetadata, createServiceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createServiceMetadata({
   title: "سفلتة طرق بجدة | مقاول أسفلت معتمد ومحترف - هدير الشرق",
   description:
     "أفضل شركة سفلتة طرق بجدة ومكة والطائف بمواصفات أمانة جدة ووزارة النقل. مقاول أسفلت معتمد لتمهيد ورصف الطرق والمخططات السكنية والمواقف بأحدث المعدات وأفضل الأسعار.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/services/asphalt-paving",
-  },
-};
+  path: "/services/asphalt-paving",
+});
 
 export default function AsphaltPavingPage() {
   const faqList = [
@@ -29,18 +28,14 @@ export default function AsphaltPavingPage() {
     },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqList.map((faq) => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.a,
-      },
-    })),
-  };
+  const jsonLd = createServiceJsonLd({
+    serviceName: "سفلتة طرق بجدة",
+    description:
+      "أفضل شركة سفلتة طرق بجدة ومكة والطائف بمواصفات أمانة جدة ووزارة النقل.",
+    path: "/services/asphalt-paving",
+    breadcrumbName: "سفلتة طرق بجدة",
+    faqList,
+  });
 
   return (
     <div className="min-h-screen bg-asphalt-950 overflow-x-hidden relative text-white">

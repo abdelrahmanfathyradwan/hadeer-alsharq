@@ -4,15 +4,14 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import type { Locale } from "@/lib/translations";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "تواصل معنا | رقم مقاول أسفلت في جدة - هدير الشرق",
   description:
     "اتصل بنا الآن للحصول على عرض سعر مجاني لمشروعك. نغطي جدة، مكة، والطائف على مدار الساعة. هاتف: 0565633240 أو عبر واتساب مباشرة.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/contact",
-  },
-};
+  path: "/contact",
+});
 
 export default async function ContactPage({
   searchParams,
