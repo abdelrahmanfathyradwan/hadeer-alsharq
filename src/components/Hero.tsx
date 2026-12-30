@@ -49,7 +49,7 @@ export default function Hero({ locale = "ar" }: { locale?: Locale }) {
             </h2>
           </div>
 
-          <h1 className="text-4xl sm:text-3xl md:text-6xl lg:text-7xl font-black leading-[1.6] mb-6 md:mb-8 transition-all duration-700 delay-150 opacity-100 translate-y-0">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.4] mb-6 md:mb-8 transition-all duration-700 delay-150 opacity-100 translate-y-0 text-balance">
             <span className="text-white">{t.hero.title} </span>
             <span className="gradient-text">{t.hero.titleHighlight} </span>
             <br className="hidden md:block"/>

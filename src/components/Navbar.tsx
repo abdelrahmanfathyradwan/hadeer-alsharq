@@ -2,21 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
 import { translations, type Locale } from "@/lib/translations";
 import { HiPhone } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
 
 export default function Navbar({ locale = "ar" }: { locale?: Locale }) {
-  const router = useRouter();
-  const pathname = usePathname();
   const t = translations[locale];
   const dir = t.dir;
 
-  const toggleLocale = () => {
-    const nextLocale = locale === "ar" ? "en" : "ar";
-    router.push(`${pathname}?lang=${nextLocale}`);
-  };
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -39,7 +32,7 @@ export default function Navbar({ locale = "ar" }: { locale?: Locale }) {
     { href: "/", label: t.nav.home },
     { href: "/services", label: t.nav.services },
     { href: "/projects", label: t.nav.projects },
-    { href: "/#faq", label: t.faq.badge },
+    { href: "/services/asphalt-paving/pricing", label: locale === "ar" ? "الأسعار" : "Pricing" },
     { href: "/about", label: t.nav.about },
     { href: "/blog", label: t.nav.blog },
     { href: "/contact", label: t.nav.contact },
@@ -130,15 +123,6 @@ export default function Navbar({ locale = "ar" }: { locale?: Locale }) {
 
         {/* Actions */}
         <div className="flex items-center gap-2 md:gap-3">
-          {/* Language Toggle */}
-          <button
-            onClick={toggleLocale}
-            className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-white/10 text-asphalt-300 hover:text-road-400 hover:border-road-500/30 transition-all"
-            aria-label="Switch language"
-          >
-            {t.nav.switchLang}
-          </button>
-
           {/* CTA - desktop */}
           <a
             href="tel:0565633240"
@@ -152,7 +136,9 @@ export default function Navbar({ locale = "ar" }: { locale?: Locale }) {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden p-2 rounded-lg hover:bg-white/5 transition-colors"
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             <div className="w-5 h-5 flex flex-col justify-center gap-1">
               <span className={`block h-0.5 bg-white rounded-full transition-all duration-300 ${mobileOpen ? "rotate-45 translate-y-[3px]" : ""}`} />
@@ -165,8 +151,9 @@ export default function Navbar({ locale = "ar" }: { locale?: Locale }) {
 
       {/* Mobile Menu */}
       <div
+        id="mobile-menu"
         className={`lg:hidden fixed inset-0 top-16 bg-asphalt-950/98 backdrop-blur-2xl transition-all duration-300 ${
-          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          mobileOpen ? "opacity-100 pointer-events-auto visible" : "opacity-0 pointer-events-none invisible"
         }`}
       >
         <div className="flex flex-col items-center justify-center gap-2 p-8 pt-12">

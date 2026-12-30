@@ -1,11 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /thank-you
 
 User-agent: Googlebot
 Allow: /
+Disallow: /thank-you
 
 User-agent: Bingbot
 Allow: /
+Disallow: /thank-you
 
 User-agent: GPTBot
 Allow: /
@@ -23,6 +26,9 @@ User-agent: ClaudeBot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.hadeer-alsharq.com/sitemap.xml

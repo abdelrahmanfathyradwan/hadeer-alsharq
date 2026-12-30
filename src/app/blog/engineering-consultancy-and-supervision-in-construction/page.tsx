@@ -57,7 +57,8 @@ export const metadata: Metadata = {
     locale: "ar_SA",
     siteName: "هدير الشرق للمقاولات العامة",
     publishedTime: "2026-12-17",
-    modifiedTime: "2026-12-17",
+    modifiedTime: "2026-12-30",
+    authors: ["م. عبدالرحمن فتحي"],
     images: [
       {
         url: ARTICLE_IMAGE,
@@ -97,20 +98,29 @@ export default function EngineeringConsultancyArticlePage() {
         description: ARTICLE_DESCRIPTION,
         image: ARTICLE_IMAGE,
         datePublished: "2026-12-17",
-        dateModified: "2026-12-17",
+        dateModified: "2026-12-30",
         inLanguage: "ar-SA",
+        articleSection: "الهندسة والبنية التحتية",
         author: {
-          "@type": "Organization",
-          name: "هدير الشرق للمقاولات العامة",
-          url: "https://www.hadeer-alsharq.com",
+          "@type": "Person",
+          name: "م. عبدالرحمن فتحي",
+          jobTitle: "مهندس ومستشار محتوى تقني",
+          url: "https://www.hadeer-alsharq.com/about#team",
+          worksFor: {
+            "@type": "Organization",
+            "@id": "https://www.hadeer-alsharq.com/#organization",
+            name: "شركة هدير الشرق للمقاولات العامة",
+            url: "https://www.hadeer-alsharq.com",
+          },
         },
         publisher: {
           "@type": "Organization",
-          name: "هدير الشرق للمقاولات العامة",
+          "@id": "https://www.hadeer-alsharq.com/#organization",
+          name: "شركة هدير الشرق للمقاولات العامة",
           url: "https://www.hadeer-alsharq.com",
           logo: {
             "@type": "ImageObject",
-            url: "https://www.hadeer-alsharq.com/5.jpeg",
+            url: "https://www.hadeer-alsharq.com/images/logo.png",
           },
         },
         mainEntityOfPage: {
@@ -192,22 +202,33 @@ export default function EngineeringConsultancyArticlePage() {
             {ARTICLE_DESCRIPTION}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-asphalt-400 mb-8 pb-6 border-b border-white/5">
+          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-asphalt-400 mb-4 pb-6 border-b border-white/5">
             <span className="inline-flex items-center gap-1.5">
               <HiOutlineBuildingOffice2 className="w-4 h-4 text-road-400" />
-              <span>إعداد: هدير الشرق للمقاولات العامة</span>
+              <span>إعداد: م. عبدالرحمن فتحي</span>
             </span>
             <span aria-hidden="true">|</span>
             <time dateTime="2026-12-17" className="inline-flex items-center gap-1.5">
               <HiOutlineCalendarDays className="w-4 h-4 text-road-400" />
-              <span>17 ديسمبر 2026</span>
+              <span>نُشر في 17 ديسمبر 2026</span>
             </time>
+            <span aria-hidden="true">|</span>
+            <span className="inline-flex items-center gap-1.5">
+              <HiOutlineCalendarDays className="w-4 h-4 text-road-400" />
+              <span>
+                آخر تحديث: <time dateTime="2026-12-30">30 ديسمبر 2026</time>
+              </span>
+            </span>
             <span aria-hidden="true">|</span>
             <span className="inline-flex items-center gap-1.5">
               <HiOutlineClock className="w-4 h-4 text-road-400" />
               <span>وقت القراءة: 7 دقائق</span>
             </span>
           </div>
+
+          <p className="text-xs text-asphalt-400 mb-8">
+            مراجعة فنية: الإدارة الهندسية بشركة هدير الشرق للمقاولات العامة
+          </p>
 
           {/* Featured Image */}
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/10 shadow-2xl">

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { translations, type Locale } from "@/lib/translations";
 import { HiPhone, HiOutlinePhone, HiOutlineMapPin, HiHeart } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
+import { servicesData } from "@/lib/services";
+import { SITE } from "@/lib/site";
 
 export default function Footer({ locale = "ar" }: { locale?: Locale }) {
   const t = translations[locale];
@@ -13,15 +15,18 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
     { href: "/", label: t.nav.home },
     { href: "/services", label: t.nav.services },
     { href: "/projects", label: t.nav.projects },
+    { href: "/services/asphalt-paving/pricing", label: "أسعار السفلتة 2026" },
     { href: "/about", label: t.nav.about },
     { href: "/blog", label: t.nav.blog },
     { href: "/contact", label: t.nav.contact },
+    { href: "/locations/makkah", label: "سفلتة الطرق في مكة المكرمة" },
+    { href: "/locations/taif", label: "سفلتة الطرق في الطائف" },
   ];
 
-  const serviceLinks = t.services.items.map((s) => ({
-    label: s.title,
-    href: "/services",
-  }));
+  const serviceLinks = [
+    ...servicesData.map((service) => ({ label: service.name, href: service.path })),
+    { label: "أسعار سفلتة الطرق 2026", href: "/services/asphalt-paving/pricing" },
+  ];
 
   return (
     <footer dir={dir} className="relative bg-asphalt-950 border-t border-white/5">
@@ -151,9 +156,20 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
                   <span>WhatsApp</span>
                 </a>
               </li>
-              <li className="flex items-center gap-2 text-sm text-asphalt-400">
-                <HiOutlineMapPin className="w-4 h-4 text-road-400 shrink-0" />
-                <span>{t.contact.info.locationValue}</span>
+              <li className="flex items-start gap-2 text-sm text-asphalt-400">
+                <HiOutlineMapPin className="mt-0.5 w-4 h-4 text-road-400 shrink-0" />
+                <a
+                  href={SITE.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-road-400 transition-colors leading-relaxed"
+                >
+                  {SITE.address.full}
+                </a>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-asphalt-400">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-road-400" aria-hidden="true" />
+                <span>{SITE.hours}</span>
               </li>
             </ul>
           </div>

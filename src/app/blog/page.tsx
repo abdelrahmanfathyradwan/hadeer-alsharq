@@ -4,49 +4,78 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
-import { HiOutlineBookOpen, HiOutlineCalendarDays, HiArrowLeft } from "react-icons/hi2";
+import JsonLd from "@/components/JsonLd";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { CtaBand, LinkPills } from "@/components/ContentBlocks";
+import { articlesData } from "@/lib/articles";
+import { createPageMetadata, jsonLdGraph, breadcrumbLd } from "@/lib/seo";
+import { SITE, absoluteUrl, formatArabicDate } from "@/lib/site";
+import {
+  HiOutlineBookOpen,
+  HiOutlineCalendarDays,
+  HiOutlineClock,
+  HiArrowLeft,
+} from "react-icons/hi2";
 
-export const metadata: Metadata = {
-  title: "المدونة الهندسية | مقالات المقاولات والبنية التحتية - هدير الشرق",
+export const metadata: Metadata = createPageMetadata({
+  title: "المدونة الهندسية | أدلة السفلتة والطرق والصيانة — هدير الشرق",
   description:
-    "مقالات هندسية متخصصة من شركة هدير الشرق للمقاولات العامة حول تنفيذ الطرق، البنية التحتية، الاستشارات الهندسية، وضبط جودة المشاريع الإنشائية.",
-  alternates: {
-    canonical: "https://www.hadeer-alsharq.com/blog",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
-
-const articles = [
-  {
-    slug: "/blog/engineering-consultancy-and-supervision-in-construction",
-    title: "أهمية الاستشارات الهندسية والإشراف الفني في نجاح مشاريع المقاولات والبنية التحتية",
-    excerpt:
-      "تعرف على أهمية الاستشارات الهندسية والإشراف الفني في نجاح مشاريع المقاولات والبنية التحتية، ودور التخطيط ومراقبة الجودة في تحسين نتائج التنفيذ.",
-    date: "17 ديسمبر 2026",
-    image: "/7.jpeg",
-    category: "الهندسة والبنية التحتية",
-  },
-];
+    "مقالات وأدلة هندسية من شركة هدير الشرق: أسعار سفلتة الطرق في جدة 2026، دليل طبقات الأسفلت والمواصفات، الفرق بين الأسفلت الساخن والبارد، وصيانة الطرق والاستشارات الهندسية.",
+  path: "/blog",
+  ogEyebrow: "المدونة الهندسية — هدير الشرق",
+  ogTitle: "أدلة السفلتة والطرق والصيانة",
+  keywords: ["المدونة الهندسية", "مقالات سفلتة", "دليل الطرق", "أسعار الأسفلت جدة"],
+});
 
 export default function BlogIndexPage() {
+  const articles = [...articlesData].sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+
+  const jsonLd = jsonLdGraph([
+    {
+      "@type": "Blog",
+      "@id": `${absoluteUrl("/blog")}#blog`,
+      name: "المدونة الهندسية — شركة هدير الشرق للمقاولات العامة",
+      description:
+        "أدلة ومقالات عن سفلتة الطرق والبنية التحتية والصيانة والاستشارات الهندسية في جدة والسعودية.",
+      url: absoluteUrl("/blog"),
+      inLanguage: "ar-SA",
+      publisher: { "@id": `${SITE.url}/#organization` },
+      blogPost: articles.map((article) => ({
+        "@type": "BlogPosting",
+        headline: article.headline,
+        description: article.metaDescription,
+        url: absoluteUrl(article.path),
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt,
+        articleSection: article.category,
+        author: { "@type": "Person", name: SITE.author.name },
+      })),
+    },
+    breadcrumbLd([
+      { name: "الرئيسية", path: "/" },
+      { name: "المدونة الهندسية", path: "/blog" },
+    ]),
+  ]);
+
   return (
     <div dir="rtl" className="min-h-screen bg-asphalt-950 overflow-x-hidden relative text-white">
-      <Navbar locale="ar" />
+      <JsonLd data={jsonLd} />
+      <Navbar />
 
-      <main className="pt-28 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main id="main" className="pt-28 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs items={[{ name: "الرئيسية", href: "/" }, { name: "المدونة الهندسية" }]} />
+
         <div className="mb-12">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-road-500/10 border border-road-500/20 text-road-400 text-xs font-semibold mb-4">
-            <HiOutlineBookOpen className="w-4 h-4" />
+            <HiOutlineBookOpen className="w-4 h-4" aria-hidden="true" />
             <span>المعرفة الهندسية</span>
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 text-balance">
             المدونة الهندسية
           </h1>
-          <p className="text-asphalt-300 text-base sm:text-lg max-w-2xl">
-            محتوى تثقيفي متخصص في أعمال الطرق، البنية التحتية، التخطيط الهندسي، وإدارة جودة مشاريع المقاولات.
+          <p className="text-asphalt-300 text-base sm:text-lg max-w-3xl leading-relaxed text-pretty">
+            أدلة عملية وأرقام واقعية حول سفلتة الطرق، وأعمال البنية التحتية، وصيانة الشوارع، وأسعار التنفيذ في
+            جدة والمملكة. يكتبها فريق متخصص وتراجعها الإدارة الهندسية بشركة هدير الشرق قبل النشر.
           </p>
         </div>
 
@@ -56,42 +85,78 @@ export default function BlogIndexPage() {
               key={article.slug}
               className="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-road-500/30 transition-all flex flex-col"
             >
-              <Link href={article.slug} className="relative aspect-[16/10] block overflow-hidden">
+              <Link href={article.path} className="relative aspect-[16/10] block overflow-hidden">
                 <Image
                   src={article.image}
-                  alt={article.title}
+                  alt={article.headline}
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </Link>
               <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center justify-between text-xs text-asphalt-400 mb-3">
+                <div className="flex items-center justify-between text-xs text-asphalt-400 mb-3 gap-2">
                   <span className="text-road-400 font-semibold">{article.category}</span>
                   <span className="inline-flex items-center gap-1">
-                    <HiOutlineCalendarDays className="w-3.5 h-3.5" />
-                    <span>{article.date}</span>
+                    <HiOutlineCalendarDays className="w-3.5 h-3.5" aria-hidden="true" />
+                    <time dateTime={article.updatedAt}>{formatArabicDate(article.updatedAt)}</time>
                   </span>
                 </div>
-                <h2 className="text-lg font-bold text-white mb-3 leading-snug">
-                  <Link href={article.slug} className="hover:text-road-400 transition-colors">
-                    {article.title}
+                <h2 className="text-lg font-bold text-white mb-3 leading-snug text-balance">
+                  <Link href={article.path} className="hover:text-road-400 transition-colors">
+                    {article.headline}
                   </Link>
                 </h2>
-                <p className="text-sm text-asphalt-300 leading-relaxed mb-5 flex-1">
-                  {article.excerpt}
-                </p>
-                <Link
-                  href={article.slug}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-road-400 hover:text-road-300 transition-colors"
-                >
-                  <span>اقرأ المقال كاملاً</span>
-                  <HiArrowLeft className="w-4 h-4" />
-                </Link>
+                <p className="text-sm text-asphalt-300 leading-relaxed mb-5 flex-1">{article.excerpt}</p>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-asphalt-400">
+                    <HiOutlineClock className="w-3.5 h-3.5" aria-hidden="true" />
+                    {article.readingTime}
+                  </span>
+                  <Link
+                    href={article.path}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-road-400 hover:text-road-300 transition-colors"
+                  >
+                    <span>اقرأ المقال كاملاً</span>
+                    <HiArrowLeft className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </article>
           ))}
         </div>
+
+        <LinkPills
+          title="روابط سريعة"
+          items={[
+            {
+              label: "أسعار سفلتة الطرق في جدة 2026",
+              href: "/services/asphalt-paving/pricing",
+              description: "جدول الأسعار الاسترشادي وحاسبة التكلفة",
+            },
+            {
+              label: "سفلتة الطرق بجدة",
+              href: "/services/asphalt-paving",
+              description: "المواصفات وخطوات التنفيذ والأسئلة الشائعة",
+            },
+            {
+              label: "مشاريعنا المنفذة",
+              href: "/projects",
+              description: "دراسات حالة بأرقام ونتائج",
+            },
+            {
+              label: "سفلتة الطرق في مكة المكرمة والطائف",
+              href: "/locations/makkah",
+              description: "مواقع خدمتنا في المنطقة الغربية",
+            },
+          ]}
+        />
+
+        <CtaBand
+          title="لديك سؤال هندسي عن مشروعك؟"
+          text="تواصل مع فريق هدير الشرق للحصول على معاينة مجانية داخل جدة وعرض سعر مفصل."
+          whatsappMessage="مرحباً، لدي استفسار هندسي بعد قراءة مقالات المدونة."
+        />
       </main>
 
       <Footer locale="ar" />

@@ -2,6 +2,7 @@ import { translations, type Locale } from "@/lib/translations";
 import SectionHeader from "@/components/SectionHeader";
 import { HiOutlinePhone, HiOutlineMapPin } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
+import { SITE } from "@/lib/site";
 
 export default function Contact({ locale = "ar", as = "h2" }: { locale?: Locale; as?: "h1" | "h2" }) {
   const t = translations[locale];
@@ -32,8 +33,8 @@ export default function Contact({ locale = "ar", as = "h2" }: { locale?: Locale;
     {
       icon: <HiOutlineMapPin className="w-6 h-6" />,
       label: t.contact.info.locationLabel,
-      value: t.contact.info.locationValue,
-      href: "https://maps.google.com/?q=Jeddah,Saudi+Arabia",
+      value: SITE.address.full,
+      href: SITE.mapsUrl,
       color: "blue",
     },
   ];
@@ -82,7 +83,12 @@ export default function Contact({ locale = "ar", as = "h2" }: { locale?: Locale;
                 <div className="text-xs text-asphalt-500 font-medium mb-0.5">
                   {card.label}
                 </div>
-                <div className="text-base font-bold text-white group-hover:text-road-400 transition-colors" dir="ltr">
+                <div
+                  className={`font-bold text-white group-hover:text-road-400 transition-colors leading-snug ${
+                    card.color === "blue" ? "text-sm" : "text-base"
+                  }`}
+                  dir={card.color === "blue" ? "rtl" : "ltr"}
+                >
                   {card.value}
                 </div>
               </div>
