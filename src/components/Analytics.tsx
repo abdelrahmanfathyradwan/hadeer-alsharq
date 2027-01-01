@@ -2,7 +2,6 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 
 declare global {
   interface Window {
@@ -16,34 +15,11 @@ export function trackEvent(name: string, params: Record<string, string | number>
   window.gtag("event", name, params);
 }
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+/** Google Tag Manager container; it loads GA4 (G-76HYHYPTH8) and records page views itself. */
+const GTM_ID = "GTM-MZ9NVV7M";
 
 export default function Analytics() {
-  const pathname = usePathname();
-
   useEffect(() => {
-    if (!GA_ID) return;
-
-    const sendPageView = () => {
-      trackEvent("page_view", {
-        page_path: pathname,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
-    };
-
-    if (typeof window.gtag === "function") {
-      sendPageView();
-      return;
-    }
-
-    const timer = window.setTimeout(sendPageView, 1200);
-    return () => window.clearTimeout(timer);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!GA_ID) return;
-
     function handleClick(event: MouseEvent) {
       const target = event.target as HTMLElement | null;
       const link = target?.closest("a");
@@ -66,23 +42,21 @@ export default function Analytics() {
     return () => document.removeEventListener("click", handleClick, true);
   }, []);
 
-  if (!GA_ID) return null;
-
   return (
     <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="ga4-init" strategy="afterInteractive">
+      <Script id="google-tag-init" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           window.gtag = window.gtag || gtag;
           gtag('js', new Date());
-          gtag('config', '${GA_ID}', { send_page_view: false });
         `}
       </Script>
+      <Script
+        id="google-tag"
+        src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        strategy="afterInteractive"
+      />
     </>
   );
 }
