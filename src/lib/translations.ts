@@ -114,7 +114,6 @@ export const translations = {
         },
       ],
       viewAll: "عرض معرض المشاريع كاملاً",
-      ongoing: "قيد التنفيذ",
     },
     gallery: {
       badge: "معرض الأعمال",
@@ -314,7 +313,6 @@ export const translations = {
         },
       ],
       viewAll: "View Full Project Gallery",
-      ongoing: "In Progress",
     },
     gallery: {
       badge: "In the Field",

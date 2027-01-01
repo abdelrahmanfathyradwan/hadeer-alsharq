@@ -50,12 +50,6 @@ export default function Projects({ locale = "ar", as = "h2" }: { locale?: Locale
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-asphalt-950/90 via-asphalt-950/20 to-transparent" />
 
-                {i === 2 && (
-                  <span className="absolute top-3 right-3 px-3 py-1 bg-road-500/90 text-asphalt-950 text-xs font-bold rounded-full">
-                    {t.projects.ongoing}
-                  </span>
-                )}
-
                 {project.images.length > 0 && (
                 <div className="absolute top-3 left-3 flex items-center gap-1 px-2.5 py-1 bg-asphalt-950/60 backdrop-blur-sm rounded-full text-xs text-white/80">
                   <HiOutlinePhoto className="w-3.5 h-3.5" />
