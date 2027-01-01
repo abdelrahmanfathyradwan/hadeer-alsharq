@@ -18,7 +18,7 @@ import { createServiceMetadata, serviceLd } from "@/lib/seo";
 import { formatArabicDate } from "@/lib/site";
 import { HiOutlineCheckCircle, HiOutlineExclamationTriangle } from "react-icons/hi2";
 
-const UPDATED = "2026-12-30";
+const UPDATED = "2027-01-01";
 
 export const metadata: Metadata = createServiceMetadata({
   title: "أسعار سفلتة الطرق في جدة 2026 | جدول التكلفة وحاسبة التقدير — هدير الشرق",
@@ -183,7 +183,7 @@ export default function PricingPage() {
               {
                 label: "تقرير تكلفة السفلتة 2026",
                 href: "/blog/asphalt-paving-cost-jeddah-2026",
-                description: "قراءة تحليلية في أكثر من 200 مشروع",
+                description: "النطاقات والعوامل وكيف تقرأ عرض السعر",
               },
               {
                 label: "مشروع سفلتة وحفريات 12 كم",

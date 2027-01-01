@@ -151,10 +151,6 @@ export default function ArticlePage({ article }: { article: Article }) {
             <span>وقت القراءة: {article.readingTime}</span>
           </div>
 
-          <p className="text-xs text-asphalt-400 mb-6">
-            مراجعة فنية: الإدارة الهندسية بشركة هدير الشرق للمقاولات العامة
-          </p>
-
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
             <Image
               src={article.image}

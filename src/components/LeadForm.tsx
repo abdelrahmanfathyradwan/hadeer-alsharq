@@ -6,7 +6,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { trackEvent } from "@/components/Analytics";
 import { whatsappHref } from "@/lib/site";
 
-const CITIES = ["جدة", "مكة المكرمة", "الطائف", "مدينة أخرى"];
+const CITIES = ["جدة", "مكة المكرمة", "الطائف", "حائل", "مدينة أخرى"];
 const SERVICES = [
   "سفلتة طرق",
   "سفلتة مواقف سيارات",

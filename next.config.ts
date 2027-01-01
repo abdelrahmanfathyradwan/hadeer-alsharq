@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   outputFileTracingIncludes: {
-    "/og": ["./src/app/og/fonts/**/*"],
+    "/og": ["./src/app/og/fonts/**/*", "./public/images/emblem-light.png"],
   },
   async headers() {
     return [

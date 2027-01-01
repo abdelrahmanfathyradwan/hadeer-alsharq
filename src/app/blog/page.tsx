@@ -7,7 +7,7 @@ import FloatingButtons from "@/components/FloatingButtons";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CtaBand, LinkPills } from "@/components/ContentBlocks";
-import { articlesData } from "@/lib/articles";
+import { articlePillars, articlesData } from "@/lib/articles";
 import { createPageMetadata, jsonLdGraph, breadcrumbLd } from "@/lib/seo";
 import { SITE, absoluteUrl, formatArabicDate } from "@/lib/site";
 import {
@@ -74,13 +74,36 @@ export default function BlogIndexPage() {
             المدونة الهندسية
           </h1>
           <p className="text-asphalt-300 text-base sm:text-lg max-w-3xl leading-relaxed text-pretty">
-            أدلة عملية وأرقام واقعية حول سفلتة الطرق، وأعمال البنية التحتية، وصيانة الشوارع، وأسعار التنفيذ في
-            جدة والمملكة. يكتبها فريق متخصص وتراجعها الإدارة الهندسية بشركة هدير الشرق قبل النشر.
+            أدلة عملية وأرقام استرشادية حول سفلتة الطرق، وأعمال البنية التحتية، وصيانة الشوارع، وأسعار التنفيذ في
+            جدة والمملكة. إعداد {SITE.author.name}.
           </p>
         </div>
 
+        <nav aria-label="محاور المدونة" className="mb-12 flex flex-wrap gap-3">
+          {articlePillars.map((pillar) => (
+            <a
+              key={pillar.id}
+              href={`#${pillar.id}`}
+              className="rounded-xl border border-white/10 bg-asphalt-900 px-4 py-2.5 text-sm font-bold text-asphalt-200 hover:border-road-500/30 hover:text-road-400 transition-colors"
+            >
+              {pillar.title}
+            </a>
+          ))}
+        </nav>
+
+        {articlePillars.map((pillar) => (
+        <section key={pillar.id} id={pillar.id} aria-labelledby={`${pillar.id}-title`} className="mb-14 scroll-mt-28">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id={`${pillar.id}-title`} className="text-2xl font-bold text-white mb-1">{pillar.title}</h2>
+              <p className="text-sm text-asphalt-400">{pillar.description}</p>
+            </div>
+            <Link href={pillar.href} className="text-sm font-bold text-road-400 hover:text-road-300 underline underline-offset-4">
+              {pillar.linkLabel}
+            </Link>
+          </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {articles.map((article) => (
+          {articles.filter((article) => article.pillar === pillar.id).map((article) => (
             <article
               key={article.slug}
               className="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-road-500/30 transition-all flex flex-col"
@@ -102,11 +125,11 @@ export default function BlogIndexPage() {
                     <time dateTime={article.updatedAt}>{formatArabicDate(article.updatedAt)}</time>
                   </span>
                 </div>
-                <h2 className="text-lg font-bold text-white mb-3 leading-snug text-balance">
+                <h3 className="text-lg font-bold text-white mb-3 leading-snug text-balance">
                   <Link href={article.path} className="hover:text-road-400 transition-colors">
                     {article.headline}
                   </Link>
-                </h2>
+                </h3>
                 <p className="text-sm text-asphalt-300 leading-relaxed mb-5 flex-1">{article.excerpt}</p>
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-xs text-asphalt-400">
@@ -125,6 +148,8 @@ export default function BlogIndexPage() {
             </article>
           ))}
         </div>
+        </section>
+        ))}
 
         <LinkPills
           title="روابط سريعة"
@@ -145,7 +170,7 @@ export default function BlogIndexPage() {
               description: "دراسات حالة بأرقام ونتائج",
             },
             {
-              label: "سفلتة الطرق في مكة المكرمة والطائف",
+              label: "سفلتة الطرق في مكة المكرمة",
               href: "/locations/makkah",
               description: "مواقع خدمتنا في المنطقة الغربية",
             },

@@ -9,7 +9,7 @@ import { HiOutlineCheckCircle } from "react-icons/hi2";
 
 export const metadata: Metadata = createPageMetadata({
   title: "شكراً لتواصلك | هدير الشرق للمقاولات العامة",
-  description: "تم استلام طلبك، وفريق هدير الشرق سيتواصل معك لتأكيد المعاينة وتقديم عرض السعر.",
+  description: "أكمل إرسال طلبك عبر واتساب ليتواصل معك فريق هدير الشرق بخصوص المعاينة وعرض السعر.",
   path: "/thank-you",
   noIndex: true,
 });
@@ -22,10 +22,10 @@ export default function ThankYouPage() {
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-road-500/15 text-road-400">
           <HiOutlineCheckCircle className="h-9 w-9" aria-hidden="true" />
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold mb-4 text-balance">تم استلام طلبك بنجاح</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold mb-4 text-balance">خطوة أخيرة: أرسل رسالة واتساب</h1>
         <p className="text-asphalt-300 leading-relaxed mb-8 text-pretty">
-          شكراً لثقتك بشركة هدير الشرق للمقاولات العامة. إذا لم تفتح نافذة واتساب تلقائياً يمكنك الضغط على
-          الزر أدناه لإرسال طلبك، وسيتواصل معك فريقنا لتأكيد موعد المعاينة وتقديم عرض السعر.
+          شكراً لثقتك بشركة هدير الشرق للمقاولات العامة. جهزنا رسالة بتفاصيل طلبك، ولا يصلنا الطلب إلا بعد
+          الضغط على «إرسال» داخل واتساب. إذا لم تُفتح المحادثة تلقائياً فاستخدم الزر أدناه.
         </p>
         <ThankYouActions />
         <div className="mt-10 flex flex-wrap justify-center gap-4 text-sm">

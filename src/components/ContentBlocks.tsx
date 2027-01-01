@@ -145,6 +145,7 @@ export function RelatedCities({ slugs, title = "أيضاً في مدن أخرى"
           const labels: Record<string, string> = {
             makkah: "سفلتة الطرق في مكة المكرمة",
             taif: "سفلتة الطرق في الطائف",
+            hail: "سفلتة الطرق في حائل",
           };
           return (
             <Link

@@ -1,3 +1,4 @@
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/lib/site";
 import Image from "next/image";
 import { translations, type Locale } from "@/lib/translations";
 import { HiPhone } from "react-icons/hi2";
@@ -71,7 +72,7 @@ export default function Hero({ locale = "ar" }: { locale?: Locale }) {
               {t.hero.cta_call}
             </a>
             <a
-              href="https://wa.me/966565633240"
+              href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-2.5 px-6 md:px-8 py-3.5 md:py-4 bg-green-600 hover:bg-green-500 text-white font-bold text-sm md:text-base rounded-xl transition-all duration-300 shadow-xl shadow-green-600/25 hover:shadow-green-500/40 hover:-translate-y-0.5"

@@ -10,6 +10,7 @@ import FaqSection from "@/components/FaqSection";
 import { AnswerBox, CtaBand, LinkPills } from "@/components/ContentBlocks";
 import { createPageMetadata, jsonLdGraph, breadcrumbLd, faqLd, organizationLd } from "@/lib/seo";
 import { SITE, absoluteUrl, telHref, whatsappHref } from "@/lib/site";
+import { COMPANY, legalRecords } from "@/lib/company";
 import { citiesData } from "@/lib/locations";
 import { servicesData } from "@/lib/services";
 import {
@@ -40,7 +41,7 @@ const faqs = [
   },
   {
     q: "ما المدن التي تخدمها الشركة؟",
-    a: "يقع المقر الرئيسي في جدة بحي المروة، ونقدم خدماتنا في جدة ومكة المكرمة والطائف ومحيط المنطقة الغربية، مع مشاريع منفذة في مناطق أخرى مثل حائل.",
+    a: "يقع المقر الرئيسي في جدة بحي المروة، ونقدم خدماتنا في جدة ومكة المكرمة والطائف، وندرس مشاريع حائل بحسب حجم المشروع وجدوله الزمني.",
   },
   {
     q: "هل تقدم الشركة ضماناً على أعمالها؟",
@@ -74,8 +75,8 @@ const qualitySteps = [
 
 const accreditations = [
   {
-    title: "شركة سعودية مسجلة",
-    text: "شركة هدير الشرق للمقاولات العامة كيان سعودي ذو سجل تجاري وترخيص لمزاولة أعمال المقاولات، وتُصدر العقود والفواتير باسمها الرسمي وتُتاح بيانات السجل والضريبة عند التعاقد.",
+    title: "بيانات رسمية واضحة",
+    text: "شركة هدير الشرق للمقاولات العامة تصدر العقود والفواتير باسمها الرسمي، ويمكنك طلب بيانات السجل التجاري والضريبة قبل التعاقد.",
     icon: <HiOutlineShieldCheck className="w-6 h-6 text-road-500" aria-hidden="true" />,
   },
   {
@@ -98,7 +99,7 @@ const accreditations = [
 const teamRoles = [
   {
     title: "الإدارة الهندسية",
-    text: "تراجع التصاميم والكميات وتشرف على التنفيذ وتعتمد نتائج الفحص. وهي الجهة التي تراجع المحتوى الفني المنشور على هذا الموقع.",
+    text: "تراجع التصاميم والكميات وتشرف على التنفيذ وتعتمد نتائج الفحص.",
   },
   {
     title: "فريق المساحة والمعاينة",
@@ -157,7 +158,7 @@ export default function AboutPage() {
             <AnswerBox>
               هدير الشرق للمقاولات العامة شركة سعودية متخصصة في سفلتة الطرق والبنية التحتية وصيانة الشوارع
               وسفلتة مواقف السيارات، مقرها جدة وتخدم جدة ومكة المكرمة والطائف. نفذت أكثر من 200 مشروع منذ
-              تأسيسها، وتعتمد على فريق هندسي ومعدات مملوكة واختبارات معملية لضمان جودة التنفيذ.
+              تأسيسها، وتعتمد على فريق هندسي ومعدات حديثة واختبارات معملية لضبط جودة التنفيذ.
             </AnswerBox>
 
             <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
@@ -172,21 +173,18 @@ export default function AboutPage() {
 
           <section className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="space-y-4">
-              <h2 className="text-2xl font-bold text-road-400 text-balance">قصتنا: من مشروع صغير إلى شريك للطرق في الغربية</h2>
+              <h2 className="text-2xl font-bold text-road-400 text-balance">كيف نعمل؟</h2>
               <p className="text-asphalt-300 leading-relaxed">
-                بدأت هدير الشرق من موقع عمل واحد في جدة، وبُنيت سمعتها على تفاصيل صغيرة يلاحظها العميل بعد
-                سنوات: منسوب مضبوط، حافة مستقيمة، دمك كافٍ، وتصريف لا يترك برك مياه. هذه التفاصيل هي التي
-                حوّلت المشاريع الأولى إلى تعاقدات متجددة مع عملاء ومطورين وشركاء من القطاعين العام والخاص.
+                تظهر جودة الطريق بعد سنوات في تفاصيل بسيطة: منسوب مضبوط، وحافة مستقيمة، ودمك كافٍ، وتصريف لا يترك
+                برك مياه. لهذا يبدأ عملنا من المعاينة وطبقة الأساس، لا من طبقة الأسفلت الظاهرة وحدها.
               </p>
               <p className="text-asphalt-300 leading-relaxed">
-                لم نكبر بتوسيع عدد المعدات فقط، بل ببناء نظام عمل: مهندس موقع مسؤول، ومراقب جودة يوقّع على
-                كل طبقة، ومختبر خارجي معتمد يفحص العينات. اليوم ننفذ مشاريع تمتد من موقف فيلا في حي سكني إلى
-                شبكات بنية تحتية وطرق بطول 12 كم.
+                تتنوع أعمالنا بين مواقف السيارات الخاصة والتجارية، وشبكات البنية التحتية في مخطط سحاري، وطرق بطول
+                12 كم في المنطقة الغربية، ومشاريع في الطائف وحائل وجدة التاريخية.
               </p>
               <p className="text-asphalt-300 leading-relaxed">
-                نؤمن أن العميل لا يشتري أسفلتاً، بل يشتري طريقاً يدوم ولا يحتاج ترقيعاً كل عام. لذلك نرفض
-                حلولاً سريعة على حساب التأسيس، ونشرح للعميل بوضوح لماذا نوصي بسماكة معينة أو بطبقة بيسكورس
-                قبل أي توفير.
+                قبل التنفيذ نوضح للعميل سبب اختيار السماكة والخلطة وطبقة الأساس، وما الذي يشمله عرض السعر وما لا
+                يشمله، حتى يكون القرار مبنياً على مواصفات واضحة.
               </p>
             </div>
 
@@ -215,7 +213,7 @@ export default function AboutPage() {
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/5">
                   <Image
                     src="/13.jpeg"
-                    alt="أعمال بنية تحتية وشبكات في مشروع بجدة"
+                    alt="خطوط عبور مشاة منفذة على طريق"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 50vw, 25vw"
@@ -227,10 +225,9 @@ export default function AboutPage() {
           </section>
 
           <section className="mt-14">
-            <h2 className="text-2xl font-bold text-road-400 mb-2 text-balance">ماذا نملك من معدات وقدرات؟</h2>
+            <h2 className="text-2xl font-bold text-road-400 mb-2 text-balance">ما المعدات التي نعمل بها؟</h2>
             <p className="text-asphalt-300 leading-relaxed mb-6">
-              امتلاك المعدات يمنحنا تحكماً في الجدول الزمني والجودة، ويقلل اعتمادنا على مقاولي الباطن في
-              المراحل الحرجة مثل الفرش والدمك.
+              تختلف المعدات المستخدمة بحسب مساحة الموقع وسماكة الطبقة وإمكانية الوصول، وتُحدد بعد المعاينة.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {capabilities.map((item) => (
@@ -274,11 +271,43 @@ export default function AboutPage() {
             </div>
           </section>
 
+          {legalRecords.length > 0 && (
+            <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {legalRecords.map((record) => (
+                <div key={record.label} className="glass-card rounded-2xl border border-white/5 p-5">
+                  <dt className="text-xs text-asphalt-400 mb-1">{record.label}</dt>
+                  <dd className="font-bold text-white" dir="ltr">{record.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {COMPANY.testimonials.length > 0 && (
+            <section className="mt-14">
+              <h2 className="text-2xl font-bold text-road-400 mb-6">ماذا قال عملاؤنا؟</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {COMPANY.testimonials.map((item) => (
+                  <blockquote key={item.name} className="glass-card rounded-2xl border border-white/5 p-5 md:p-6">
+                    <p className="text-asphalt-200 leading-relaxed mb-3">{item.text}</p>
+                    <footer className="text-sm text-asphalt-400">
+                      {item.name}
+                      {item.role ? ` — ${item.role}` : ""}
+                      {item.sourceUrl && (
+                        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="ms-2 text-road-400 underline">
+                          المصدر
+                        </a>
+                      )}
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section id="team" className="mt-14 scroll-mt-28">
-            <h2 className="text-2xl font-bold text-road-400 mb-2 text-balance">فريق العمل: من يراجع المحتوى ويُنفذ المشروع؟</h2>
+            <h2 className="text-2xl font-bold text-road-400 mb-2 text-balance">فريق العمل: من ينفذ المشروع؟</h2>
             <p className="text-asphalt-300 leading-relaxed mb-6">
-              المحتوى الفني على الموقع يُعدّه {SITE.author.name} ({SITE.author.title}) وتراجعه الإدارة
-              الهندسية قبل النشر. أما التنفيذ فيقوده فريق الموقع التالي:
+              المحتوى الفني على الموقع يُعدّه {SITE.author.name} ({SITE.author.title}) . أما التنفيذ فيقوده فريق الموقع التالي:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {teamRoles.map((role) => (
@@ -304,8 +333,7 @@ export default function AboutPage() {
               ))}
             </div>
             <p className="text-sm text-asphalt-400 leading-relaxed">
-              المقر الرئيسي: {SITE.address.full}. لدينا مشاريع منفذة أيضاً في مناطق أخرى من المملكة ومنها حائل،
-              ويمكن دراسة المشاريع خارج نطاق المدن الثلاث حسب الحجم والجدول الزمني.
+              المقر الرئيسي: {SITE.address.full}. ويمكن دراسة المشاريع خارج هذا النطاق حسب الحجم والجدول الزمني.
             </p>
           </section>
 

@@ -16,13 +16,18 @@ export type ProjectCase = {
   results: string;
   description: string[];
   scope: string[];
+  /** تُضاف عند توفرها من سجلات المشروع، ولا تظهر إن كانت فارغة */
+  areaSqm?: string;
+  duration?: string;
+  crewSize?: string;
+  supervisor?: string;
   stats: ProjectStat[];
   images: { src: string; alt: string }[];
   updatedAt: string;
   keywords: string[];
 };
 
-const UPDATED = "2026-12-30";
+const UPDATED = "2027-01-01";
 
 function gallery(nums: number[], title: string) {
   return nums.map((num, index) => ({
@@ -278,6 +283,20 @@ export const projectsData: ProjectCase[] = [
     keywords: ["مشروع سفلتة مواقف جدة", "سفلتة ساحات مصانع", "تخطيط مواقف"],
   },
 ];
+
+export function projectCard(project: ProjectCase): ProjectStat[] {
+  const extra = [
+    { label: "المساحة", value: project.areaSqm ? `${project.areaSqm} م²` : undefined },
+    { label: "المدة", value: project.duration },
+    { label: "عدد الفريق", value: project.crewSize },
+    { label: "الجهة المشرفة", value: project.supervisor },
+    { label: "المواد", value: project.materials },
+  ].filter(
+    (item): item is ProjectStat =>
+      Boolean(item.value) && !project.stats.some((stat) => stat.label.startsWith(item.label))
+  );
+  return [...project.stats, ...extra];
+}
 
 export const projectsBySlug = Object.fromEntries(
   projectsData.map((project) => [project.slug, project])

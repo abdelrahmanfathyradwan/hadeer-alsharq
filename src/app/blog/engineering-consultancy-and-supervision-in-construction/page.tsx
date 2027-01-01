@@ -163,7 +163,7 @@ export default function EngineeringConsultancyArticlePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main className="pt-24 pb-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main id="main" className="pt-24 pb-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumbs */}
         <nav className="text-sm text-asphalt-400 mb-6" aria-label="Breadcrumb">
           <ol className="list-none p-0 flex flex-wrap items-center gap-2">

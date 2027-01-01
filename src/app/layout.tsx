@@ -8,14 +8,14 @@ import { jsonLdGraph, organizationLd, websiteLd } from "@/lib/seo";
 
 const cairo = Cairo({
   subsets: ["arabic"],
-  weight: ["700", "800", "900"],
+  weight: ["700", "900"],
   variable: "--font-cairo",
   display: "swap",
 });
 
 const notoArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "700"],
   variable: "--font-noto-arabic",
   display: "swap",
 });

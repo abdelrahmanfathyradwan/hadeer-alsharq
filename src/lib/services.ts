@@ -1,3 +1,4 @@
+import type { StagePair } from "@/components/StageComparison";
 import type { FaqItem } from "./seo";
 
 export type ServiceStep = { name: string; text: string };
@@ -27,6 +28,7 @@ export type ServiceContent = {
   specs: { title: string; rows: { item: string; spec: string }[] };
   equipment: { title: string; text: string }[];
   gallery: { src: string; alt: string; caption: string }[];
+  stagePair: StagePair;
   exampleProject: string;
   faqs: FaqItem[];
   relatedArticles: string[];
@@ -35,7 +37,7 @@ export type ServiceContent = {
   keywords: string[];
 };
 
-const UPDATED = "2026-12-30";
+const UPDATED = "2027-01-01";
 
 export const servicesData: ServiceContent[] = [
   {
@@ -182,9 +184,13 @@ export const servicesData: ServiceContent[] = [
     gallery: [
       { src: "/1.jpeg", alt: "طاقم سفلتة طرق أثناء العمل في جدة", caption: "فريق التنفيذ في موقع سفلتة بجدة" },
       { src: "/5.jpeg", alt: "طريق أسفلت جديد منفذ بجدة", caption: "سطح أسفلتي مستوٍ بعد الدمك النهائي" },
-      { src: "/4.jpeg", alt: "فراشة أسفلت أثناء رصف طريق", caption: "فرش الخلطة الساخنة بالفراشة الآلية" },
-      { src: "/6.jpeg", alt: "معدات ثقيلة في مشروع طرق", caption: "معدات الفرش والدمك في موقع العمل" },
+      { src: "/16.jpeg", alt: "فراشة أسفلت أثناء رصف طريق", caption: "فرش الخلطة الساخنة بالفراشة الآلية" },
+      { src: "/18.jpeg", alt: "مدحلة حديدية وفراشة أسفلت في موقع رصف", caption: "دمك الأسفلت بالمدحلة الحديدية" },
     ],
+    stagePair: {
+      before: { src: "/22.jpeg", alt: "معدات فوق سطح مكشوط قبل الرصف", label: "سطح مكشوط جاهز للرصف" },
+      after: { src: "/5.jpeg", alt: "طريق بعد فرش الأسفلت ودمكه", label: "طبقة أسفلت منفذة" },
+    },
     exampleProject: "western-province",
     faqs: [
       {
@@ -225,7 +231,7 @@ export const servicesData: ServiceContent[] = [
       },
     ],
     relatedArticles: ["asphalt-paving-guide-jeddah", "hot-vs-cold-asphalt-mix", "asphalt-paving-cost-jeddah-2026"],
-    relatedCities: ["makkah", "taif"],
+    relatedCities: ["makkah", "taif", "hail"],
     relatedServices: ["road-maintenance", "parking-paving", "infrastructure-works"],
     keywords: ["سفلتة طرق جدة", "مقاول أسفلت جدة", "شركة أسفلت جدة", "سعر متر الأسفلت", "رصف طرق جدة"],
   },
@@ -330,11 +336,15 @@ export const servicesData: ServiceContent[] = [
       { title: "محطات رفع مساحي", text: "توقيع المسارات والمناسيب والأعماق بدقة." },
     ],
     gallery: [
-      { src: "/12.jpeg", alt: "أعمال حفر وتمديد شبكات في مشروع بنية تحتية بجدة", caption: "حفر مسارات الشبكات وتجهيز الخنادق" },
-      { src: "/13.jpeg", alt: "تنفيذ شبكات بنية تحتية وتخطيط طرق", caption: "تنفيذ المسارات الخدمية وربطها بالشبكة الرئيسية" },
-      { src: "/14.jpeg", alt: "طاقم تنفيذ مشروع بنية تحتية", caption: "نبني الأرض قبل أن نبني الطريق" },
-      { src: "/27.jpeg", alt: "معدات ثقيلة في موقع مشروع بنية تحتية", caption: "معدات الحفر والردم والدمك" },
+      { src: "/23.jpeg", alt: "أرضية موقع بعد التسوية قبل الرصف", caption: "تسوية الأرض وتجهيز الأساس" },
+      { src: "/6.jpeg", alt: "غطاء تصريف مياه على منسوب طريق مسفلت", caption: "فتحة تصريف مضبوطة على منسوب الأسفلت" },
+      { src: "/14.jpeg", alt: "طريق مسفلت ممتد بعد اكتمال الرصف", caption: "الطريق بعد اكتمال طبقة الأسفلت" },
+      { src: "/27.jpeg", alt: "مداحل مطاطية وحديدية في موقع عمل", caption: "مداحل الدمك في موقع العمل" },
     ],
+    stagePair: {
+      before: { src: "/23.jpeg", alt: "أرض مسوّاة قبل الرصف", label: "أرضية بعد التسوية" },
+      after: { src: "/14.jpeg", alt: "طريق بعد اكتمال الرصف", label: "الطريق بعد طبقة الأسفلت" },
+    },
     exampleProject: "sahari-infrastructure",
     faqs: [
       {
@@ -371,7 +381,7 @@ export const servicesData: ServiceContent[] = [
       },
     ],
     relatedArticles: ["engineering-consultancy-and-supervision-in-construction", "asphalt-paving-guide-jeddah"],
-    relatedCities: ["makkah", "taif"],
+    relatedCities: ["makkah", "taif", "hail"],
     relatedServices: ["asphalt-paving", "road-maintenance", "parking-paving"],
     keywords: ["أعمال البنية التحتية جدة", "مقاول بنية تحتية", "حفر وردم جدة", "تمديد شبكات صرف", "تصريف سيول"],
   },
@@ -481,11 +491,15 @@ export const servicesData: ServiceContent[] = [
       { title: "شاحنات نقل صغيرة", text: "الوصول إلى المواقف الضيقة داخل الأحياء والفلل." },
     ],
     gallery: [
-      { src: "/17.jpeg", alt: "دمك سفلتة موقف سيارات بجدة", caption: "دمك سطح الموقف بعد الفرش" },
-      { src: "/18.jpeg", alt: "تخطيط مواقف سيارات بدهانات حرارية", caption: "تخطيط المسارات والمواقف" },
-      { src: "/25.jpeg", alt: "أعمال دهانات وتخطيط طرق ومواقف", caption: "دهانات عاكسة وواضحة ليلاً" },
-      { src: "/20.jpeg", alt: "موقف سيارات مسفلت بعد الانتهاء", caption: "سطح نهائي بميول مضبوطة" },
+      { src: "/19.jpeg", alt: "مداحل مطاطية تدمك سطح أسفلت جديد", caption: "دمك السطح بالمداحل المطاطية" },
+      { src: "/26.jpeg", alt: "خطوط عبور مشاة بيضاء على أسفلت جديد", caption: "تخطيط ممرات المشاة" },
+      { src: "/25.jpeg", alt: "موقف سيارات تجاري بعد السفلتة والتخطيط", caption: "خطوط مواقف السيارات بعد الدهان" },
+      { src: "/20.jpeg", alt: "شاحنة توريد وفراشة أسفلت في ساحة واسعة", caption: "توريد الخلطة وفرشها في الساحات" },
     ],
+    stagePair: {
+      before: { src: "/15.jpeg", alt: "ساحة أسفلت أثناء الدمك قبل التخطيط", label: "سطح قبل دهان الخطوط" },
+      after: { src: "/25.jpeg", alt: "موقف سيارات بعد التخطيط", label: "موقف بعد دهان الخطوط" },
+    },
     exampleProject: "paving-various",
     faqs: [
       {
@@ -522,7 +536,7 @@ export const servicesData: ServiceContent[] = [
       },
     ],
     relatedArticles: ["asphalt-paving-cost-jeddah-2026", "hot-vs-cold-asphalt-mix", "asphalt-paving-guide-jeddah"],
-    relatedCities: ["makkah", "taif"],
+    relatedCities: ["makkah", "taif", "hail"],
     relatedServices: ["asphalt-paving", "road-maintenance", "infrastructure-works"],
     keywords: ["سفلتة مواقف جدة", "مقاول مواقف سيارات", "تخطيط مواقف", "رصف مواقف", "دهانات مواقف"],
   },
@@ -573,6 +587,14 @@ export const servicesData: ServiceContent[] = [
         heading: "كيف تتم معالجة الحفر والتشققات وهبوط المناهل؟",
         answer:
           "تُقص الحفرة بشكل مستطيل منتظم وتنظّف وتُرش بالمادة اللاصقة ثم تُملأ بأسفلت ساخن ويُدمك على منسوب السطح المحيط؛ أما التشققات فتُنظف بالهواء المضغوط وتُملأ ببيتومين مطاطي ساخن، وتعالج هبوطات المناهل بإعادة الدمك وصب خرسانة عند الحاجة.",
+        steps: [
+          { name: "الفحص وتحديد السبب", text: "تحديد نوع التلف وما إذا كان سطحياً أو ناتجاً عن ضعف طبقة الأساس." },
+          { name: "تأمين الموقع وقص الحواف", text: "وضع الحواجز ثم قص المنطقة التالفة بشكل مستطيل منتظم حتى الأسفلت السليم." },
+          { name: "التنظيف ومعالجة الأساس", text: "إزالة المواد المفككة وإعادة دمك الأساس عند الحاجة." },
+          { name: "رش المادة اللاصقة", text: "رش القاع والحواف لضمان ترابط الرقعة مع الأسفلت القائم." },
+          { name: "الملء والدمك", text: "فرش الأسفلت ودمكه حتى يتساوى مع منسوب السطح المحيط." },
+          { name: "الفحص وفتح الحركة", text: "مراجعة المنسوب والحواف ثم فتح الطريق بعد برودة السطح." },
+        ],
         paragraphs: [
           "الترميم السريع بالأسفلت البارد مناسب للحفر الصغيرة والمؤقتة، بينما نستخدم الأسفلت الساخن في الترميم الدائم لضمان تماسك الحواف وعدم عودة الحفرة.",
         ],
@@ -630,11 +652,15 @@ export const servicesData: ServiceContent[] = [
       { title: "لوحات وحواجز تحذيرية", text: "تأمين الموقع وحماية مستخدمي الطريق." },
     ],
     gallery: [
-      { src: "/11.jpeg", alt: "فريق صيانة وإصلاح طرق في جدة", caption: "معالجة تلفيات الأسفلت في موقع بجدة" },
-      { src: "/24.jpeg", alt: "أعمال رصف وإصلاح طرق ليلاً", caption: "تنفيذ الصيانة بأقل إزعاج للحركة المرورية" },
-      { src: "/23.jpeg", alt: "لوحات وحواجز سلامة في موقع أعمال طرق", caption: "تأمين الموقع وحماية مستخدمي الطريق" },
+      { src: "/17.jpeg", alt: "ماكينة كشط أسفلت", caption: "ماكينة كشط الطبقة التالفة" },
+      { src: "/4.jpeg", alt: "عمال ومعدات دمك صغيرة في إصلاح طريق", caption: "دمك مساحات الإصلاح بالمعدات الصغيرة" },
+      { src: "/2.jpeg", alt: "مدحلة تعمل بجوار حواجز سلامة خرسانية", caption: "العمل خلف حواجز السلامة" },
       { src: "/29.jpeg", alt: "طريق بعد إعادة رصفه", caption: "نتيجة نهائية لطريق بعد إعادة التأهيل" },
     ],
+    stagePair: {
+      before: { src: "/22.jpeg", alt: "سطح طريق بعد كشط الطبقة التالفة", label: "الطبقة القديمة بعد الكشط" },
+      after: { src: "/29.jpeg", alt: "طريق بعد إعادة الرصف", label: "السطح بعد إعادة الرصف" },
+    },
     exampleProject: "taif-asphalt",
     faqs: [
       {
@@ -671,7 +697,7 @@ export const servicesData: ServiceContent[] = [
       },
     ],
     relatedArticles: ["road-maintenance-guide-jeddah", "hot-vs-cold-asphalt-mix", "asphalt-paving-cost-jeddah-2026"],
-    relatedCities: ["makkah", "taif"],
+    relatedCities: ["makkah", "taif", "hail"],
     relatedServices: ["asphalt-paving", "parking-paving", "infrastructure-works"],
     keywords: ["صيانة طرق جدة", "إصلاح حفر الأسفلت", "ترميم شوارع", "كشط الأسفلت", "سد تشققات"],
   },

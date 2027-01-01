@@ -1,9 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { translations, type Locale } from "@/lib/translations";
 import { HiPhone, HiOutlinePhone, HiOutlineMapPin, HiHeart } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
 import { servicesData } from "@/lib/services";
-import { SITE } from "@/lib/site";
+import { citiesData } from "@/lib/locations";
+import { legalRecords } from "@/lib/company";
+import { DEFAULT_WHATSAPP_MESSAGE, SITE, whatsappHref } from "@/lib/site";
 
 export default function Footer({ locale = "ar" }: { locale?: Locale }) {
   const t = translations[locale];
@@ -19,8 +22,7 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
     { href: "/about", label: t.nav.about },
     { href: "/blog", label: t.nav.blog },
     { href: "/contact", label: t.nav.contact },
-    { href: "/locations/makkah", label: "سفلتة الطرق في مكة المكرمة" },
-    { href: "/locations/taif", label: "سفلتة الطرق في الطائف" },
+    ...citiesData.map((city) => ({ href: city.path, label: `سفلتة الطرق في ${city.name}` })),
   ];
 
   const serviceLinks = [
@@ -58,7 +60,7 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
                   {t.cta.callNow}
                 </a>
                 <a
-                  href="https://wa.me/966565633240"
+                  href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-6 md:px-8 py-3 md:py-3.5 bg-green-600 hover:bg-green-500 text-white font-bold text-sm md:text-base rounded-xl transition-all shadow-lg shadow-green-600/20"
@@ -77,19 +79,16 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-road-400 to-road-600 flex items-center justify-center font-extrabold text-asphalt-950 text-sm">
-                هـ
-              </div>
-              <div>
-                <div className="text-sm font-bold text-white leading-tight">
-                  {locale === "ar" ? "هدير الشرق" : "Hadeer Al Sharq"}
-                </div>
-                <div className="text-[10px] text-asphalt-500">
-                  {locale === "ar" ? "للمقاولات العامة" : "General Contracting"}
-                </div>
-              </div>
-            </div>
+            <Link href="/" className="mb-5 inline-block">
+              <Image
+                src="/images/logo-light.png"
+                alt="شعار شركة هدير الشرق للمقاولات العامة — نبني الطرق ونمهد لمستقبل أفضل"
+                width={1064}
+                height={794}
+                sizes="200px"
+                className="h-auto w-44 md:w-48"
+              />
+            </Link>
             <p className="text-sm text-asphalt-400 leading-relaxed">
               {t.footer.description}
             </p>
@@ -147,7 +146,7 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
               </li>
               <li>
                 <a
-                  href="https://wa.me/966565633240"
+                  href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-asphalt-400 hover:text-road-400 transition-colors"
@@ -181,6 +180,7 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
         <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-asphalt-500 text-center md:text-start">
             © {currentYear} {t.footer.companyName}. {t.footer.rights}.
+            {legalRecords.map((record) => ` ${record.label}: ${record.value}.`)}
           </p>
           <div className="flex items-center gap-1 text-xs text-asphalt-600">
             <span>Built with</span>

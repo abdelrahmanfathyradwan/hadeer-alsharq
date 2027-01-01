@@ -3,7 +3,6 @@ export const SITE = {
   name: "شركة هدير الشرق للمقاولات العامة",
   shortName: "هدير الشرق",
   nameEn: "Hadeer Al Sharq General Contracting",
-  foundedYear: "2011",
   description:
     "شركة هدير الشرق للمقاولات العامة — مقاول أسفلت وسفلتة طرق في جدة ومكة المكرمة والطائف، متخصصة في أعمال البنية التحتية وصيانة الطرق وسفلتة مواقف السيارات بخبرة تتجاوز 15 عاماً.",
   phones: [
@@ -28,13 +27,13 @@ export const SITE = {
     "https://www.google.com/maps?q=%D8%AD%D9%8A%20%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%A9%20%D8%AC%D8%AF%D8%A9&output=embed",
   logoUrl: "/images/logo.png",
   defaultOgImage: "/5.jpeg",
-  contentUpdated: "2026-12-30",
+  contentUpdated: "2027-01-01",
   author: {
     name: "م. عبدالرحمن فتحي",
     title: "مهندس ومستشار محتوى تقني — FathyTech",
     jobTitle: "مهندس ومستشار محتوى تقني",
   },
-  serviceAreas: ["جدة", "مكة المكرمة", "الطائف"],
+  serviceAreas: ["جدة", "مكة المكرمة", "الطائف", "حائل"],
   knowsAbout: [
     "سفلتة الطرق",
     "رصف الأسفلت",
@@ -52,6 +51,9 @@ export const SITE = {
     "Road Maintenance",
   ],
 } as const;
+
+export const DEFAULT_WHATSAPP_MESSAGE =
+  "مرحباً، أرغب في الاستفسار عن خدمات هدير الشرق وطلب عرض سعر.";
 
 export const WHATSAPP_BASE = `https://wa.me/${SITE.whatsapp}`;
 

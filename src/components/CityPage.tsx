@@ -1,12 +1,12 @@
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqSection from "@/components/FaqSection";
-import { AnswerBox, CtaBand, LinkPills } from "@/components/ContentBlocks";
-import { citiesBySlug, type CityContent } from "@/lib/locations";
+import { AnswerBox, CtaBand, LinkPills, RelatedCities } from "@/components/ContentBlocks";
+import { getProject } from "@/lib/projects";
+import type { CityContent } from "@/lib/locations";
 import { servicesBySlug } from "@/lib/services";
 import { articlesBySlug } from "@/lib/articles";
 import { serviceLd } from "@/lib/seo";
@@ -30,7 +30,7 @@ export default function CityPage({ city }: { city: CityContent }) {
 
   const services = city.serviceSlugs.map((slug) => servicesBySlug[slug]).filter(Boolean);
   const articles = city.relatedArticles.map((slug) => articlesBySlug[slug]).filter(Boolean);
-  const otherCity = citiesBySlug[city.otherCitySlug];
+  const project = getProject(city.projectSlug);
 
   return (
     <div className="min-h-screen bg-asphalt-950 overflow-x-hidden relative text-white">
@@ -52,8 +52,6 @@ export default function CityPage({ city }: { city: CityContent }) {
             <AnswerBox>{city.answerFirst}</AnswerBox>
             <p className="mt-4 text-xs sm:text-sm text-asphalt-400">
               آخر تحديث: <time dateTime={city.updatedAt}>{formatArabicDate(city.updatedAt)}</time>
-              <span aria-hidden="true"> • </span>
-              مراجعة فنية: الإدارة الهندسية بشركة هدير الشرق
             </p>
 
             <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
@@ -91,6 +89,7 @@ export default function CityPage({ city }: { city: CityContent }) {
             </div>
           </section>
 
+          {city.districts.length > 0 && (
           <section className="mt-10 glass-card rounded-2xl border border-white/5 p-6">
             <h2 className="text-lg md:text-xl font-bold text-white mb-3">الأحياء والمناطق التي نخدمها في {city.name}</h2>
             <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
@@ -107,6 +106,7 @@ export default function CityPage({ city }: { city: CityContent }) {
               لا تجد منطقتك؟ تواصل معنا للتأكد من إمكانية خدمة موقعك في {city.name}.
             </p>
           </section>
+          )}
 
           <LinkPills
             title={`خدماتنا في ${city.name}`}
@@ -117,17 +117,12 @@ export default function CityPage({ city }: { city: CityContent }) {
             }))}
           />
 
-          {otherCity && (
-            <section className="mt-10">
-              <h2 className="text-base font-bold text-white mb-3">مدن أخرى نخدمها</h2>
-              <Link
-                href={otherCity.path}
-                className="inline-flex rounded-xl border border-white/10 bg-asphalt-900 px-5 py-3 text-sm font-semibold text-asphalt-200 hover:text-road-400 hover:border-road-500/30 transition-all"
-              >
-                سفلتة الطرق في {otherCity.name}
-              </Link>
-            </section>
-          )}
+          <LinkPills
+            title={`مشروع منفذ مرتبط بـ${city.name}`}
+            items={[{ label: project.headline, href: project.path, description: project.results }]}
+          />
+
+          <RelatedCities slugs={city.otherCitySlugs} title="مدن أخرى نخدمها" />
 
           <LinkPills
             title="مقالات مفيدة قبل طلب السفلتة"

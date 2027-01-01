@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { translations, type Locale } from "@/lib/translations";
+import Logo from "@/components/Logo";
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/lib/site";
 import { HiPhone } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
 
@@ -63,48 +65,8 @@ export default function Navbar({ locale = "ar" }: { locale?: Locale }) {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-8 h-16 md:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group" onClick={(e) => handleNavClick(e, "/")}>
-          <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-gradient-to-br from-road-400 to-road-600 flex items-center justify-center transition-transform group-hover:scale-105 shadow-md shadow-road-500/25">
-            <svg className="w-5 h-5 md:w-6 md:h-6 text-asphalt-950" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* Crane arm */}
-              <path d="M6 2L6 4L18 4L18 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M12 4L12 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-              {/* Crane cable */}
-              <path d="M18 4L18 8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeDasharray="1.5 1"/>
-              {/* Main building left */}
-              <rect x="3" y="9" width="7" height="13" rx="0.5" fill="currentColor" opacity="0.9"/>
-              {/* Building windows left */}
-              <rect x="4.5" y="10.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.5"/>
-              <rect x="7" y="10.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.5"/>
-              <rect x="4.5" y="13.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.5"/>
-              <rect x="7" y="13.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.5"/>
-              <rect x="4.5" y="16.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.5"/>
-              <rect x="7" y="16.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.5"/>
-              {/* Door left */}
-              <rect x="5.5" y="19.5" width="2" height="2.5" rx="0.3" fill="white" opacity="0.35"/>
-              {/* Main building right (taller) */}
-              <rect x="12" y="6" width="8" height="16" rx="0.5" fill="currentColor" opacity="1"/>
-              {/* Building windows right */}
-              <rect x="13.5" y="7.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.45"/>
-              <rect x="17" y="7.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.45"/>
-              <rect x="13.5" y="10.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.45"/>
-              <rect x="17" y="10.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.45"/>
-              <rect x="13.5" y="13.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.45"/>
-              <rect x="17" y="13.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.45"/>
-              <rect x="13.5" y="16.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.45"/>
-              <rect x="17" y="16.5" width="1.5" height="1.5" rx="0.3" fill="white" opacity="0.45"/>
-              {/* Door right */}
-              <rect x="15" y="19" width="2" height="3" rx="0.3" fill="white" opacity="0.3"/>
-            </svg>
-          </div>
-          <div className="hidden sm:block">
-            <div className="text-sm md:text-base font-bold text-white leading-tight">
-              {locale === "ar" ? "هدير الشرق" : "Hadeer Al Sharq"}
-            </div>
-            <div className="text-[10px] md:text-xs text-asphalt-400 leading-tight">
-              {locale === "ar" ? "للمقاولات العامة" : "General Contracting"}
-            </div>
-          </div>
+        <Link href="/" className="flex items-center gap-2 group" aria-label="هدير الشرق للمقاولات العامة — الرئيسية" onClick={(e) => handleNavClick(e, "/")}>
+          <Logo locale={locale} />
         </Link>
 
         {/* Desktop Nav */}
@@ -177,7 +139,7 @@ export default function Navbar({ locale = "ar" }: { locale?: Locale }) {
               {t.cta.callNow}
             </a>
             <a
-              href="https://wa.me/966565633240"
+              href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-6 py-3 bg-green-600 text-white font-bold rounded-xl"

@@ -6,7 +6,7 @@ import FloatingButtons from "@/components/FloatingButtons";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CtaBand, LinkPills } from "@/components/ContentBlocks";
-import { projectsData, type ProjectCase } from "@/lib/projects";
+import { projectCard, projectsData, type ProjectCase } from "@/lib/projects";
 import { servicesBySlug } from "@/lib/services";
 import { projectLd } from "@/lib/seo";
 import { formatArabicDate } from "@/lib/site";
@@ -27,7 +27,7 @@ export default function ProjectCaseStudy({ project }: { project: ProjectCase }) 
     locationName: project.location,
     serviceName: project.serviceName,
     servicePath: `/services/${project.serviceSlug}`,
-    properties: project.stats.map((stat) => ({ name: stat.label, value: stat.value })),
+    properties: projectCard(project).map((stat) => ({ name: stat.label, value: stat.value })),
   });
 
   const relatedService = servicesBySlug[project.serviceSlug];
@@ -91,7 +91,7 @@ export default function ProjectCaseStudy({ project }: { project: ProjectCase }) 
                   بطاقة المشروع
                 </h2>
                 <dl className="space-y-4 text-sm m-0">
-                  {project.stats.map((stat) => (
+                  {projectCard(project).map((stat) => (
                     <div key={stat.label}>
                       <dt className="text-asphalt-400 font-semibold mb-0.5">{stat.label}</dt>
                       <dd className="text-asphalt-100 m-0 leading-relaxed">{stat.value}</dd>

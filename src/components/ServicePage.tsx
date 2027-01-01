@@ -13,6 +13,7 @@ import {
   LinkPills,
   RelatedCities,
 } from "@/components/ContentBlocks";
+import StageComparison from "@/components/StageComparison";
 import { getServiceSteps, servicesBySlug, type ServiceContent } from "@/lib/services";
 import { getProject } from "@/lib/projects";
 import { citiesBySlug } from "@/lib/locations";
@@ -72,8 +73,6 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 آخر تحديث:{" "}
                 <time dateTime={service.updatedAt}>{formatArabicDate(service.updatedAt)}</time>
               </span>
-              <span aria-hidden="true">•</span>
-              <span>مراجعة فنية: الإدارة الهندسية بشركة هدير الشرق</span>
             </p>
 
             <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
@@ -105,6 +104,8 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
               </figure>
             ))}
           </section>
+
+          <StageComparison pair={service.stagePair} />
 
           <article className="mt-12">
             {service.sections.map((section) => (
@@ -251,7 +252,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
           <FaqSection
             items={service.faqs}
             title={`الأسئلة الشائعة حول ${service.name}`}
-            intro="أسئلة يجيب عنها فريقنا الهندسي بناءً على استفسارات العملاء المتكررة."
+            intro="إجابات مختصرة عن أكثر ما يُسأل عنه قبل بدء التنفيذ."
           />
 
           <CtaBand

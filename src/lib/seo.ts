@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMPANY } from "./company";
 import { SITE, WHATSAPP_BASE, absoluteUrl, ogImageUrl } from "./site";
 
 export type FaqItem = { q: string; a: string };
@@ -44,7 +45,11 @@ export function organizationLd() {
     url: SITE.url,
     slogan: "مقاول أسفلت وسفلتة طرق في جدة ومكة المكرمة والطائف",
     description: SITE.description,
-    foundingDate: SITE.foundedYear,
+    ...(COMPANY.foundedYear ? { foundingDate: COMPANY.foundedYear } : {}),
+    ...(COMPANY.vatNumber ? { vatID: COMPANY.vatNumber } : {}),
+    ...(COMPANY.crNumber
+      ? { identifier: { "@type": "PropertyValue", name: "السجل التجاري", value: COMPANY.crNumber } }
+      : {}),
     logo: {
       "@type": "ImageObject",
       "@id": `${SITE.url}/#logo`,
@@ -85,12 +90,13 @@ export function organizationLd() {
       { "@type": "City", name: "جدة", alternateName: "Jeddah" },
       { "@type": "City", name: "مكة المكرمة", alternateName: "Makkah" },
       { "@type": "City", name: "الطائف", alternateName: "Taif" },
+      { "@type": "City", name: "حائل", alternateName: "Hail" },
     ],
     knowsAbout: [...SITE.knowsAbout],
     priceRange: "$$",
     currenciesAccepted: "SAR",
     paymentAccepted: "نقداً، تحويل بنكي، شيكات",
-    sameAs: [WHATSAPP_BASE, SITE.mapsUrl],
+    sameAs: [WHATSAPP_BASE, ...COMPANY.officialProfiles],
     contactPoint: [
       {
         "@type": "ContactPoint",

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { translations, type Locale } from "@/lib/translations";
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "@/lib/site";
 import { HiPhone, HiChevronUp } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
 
@@ -29,7 +30,7 @@ export default function FloatingButtons({ locale = "ar" }: { locale?: Locale }) 
             {t.cta.callNow}
           </a>
           <a
-            href="https://wa.me/966565633240"
+            href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 flex items-center justify-center gap-2 py-3 bg-green-600 text-white font-bold text-sm rounded-xl"
@@ -44,7 +45,7 @@ export default function FloatingButtons({ locale = "ar" }: { locale?: Locale }) 
       <div className="hidden md:block">
         {/* WhatsApp button */}
         <a
-          href="https://wa.me/966565633240"
+          href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
           target="_blank"
           rel="noopener noreferrer"
           className={`pointer-events-auto fixed ${

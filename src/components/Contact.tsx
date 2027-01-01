@@ -2,7 +2,7 @@ import { translations, type Locale } from "@/lib/translations";
 import SectionHeader from "@/components/SectionHeader";
 import { HiOutlinePhone, HiOutlineMapPin } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
-import { SITE } from "@/lib/site";
+import { DEFAULT_WHATSAPP_MESSAGE, SITE, whatsappHref } from "@/lib/site";
 
 export default function Contact({ locale = "ar", as = "h2" }: { locale?: Locale; as?: "h1" | "h2" }) {
   const t = translations[locale];
@@ -27,7 +27,7 @@ export default function Contact({ locale = "ar", as = "h2" }: { locale?: Locale;
       icon: <FaWhatsapp className="w-6 h-6" />,
       label: t.contact.info.whatsappLabel,
       value: "0565633240",
-      href: "https://wa.me/966565633240",
+      href: whatsappHref(DEFAULT_WHATSAPP_MESSAGE),
       color: "green",
     },
     {

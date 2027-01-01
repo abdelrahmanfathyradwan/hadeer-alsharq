@@ -25,11 +25,11 @@ export default function KnowledgeHub() {
           </h2>
           <p className="text-sm md:text-base text-asphalt-400 leading-relaxed text-pretty">
             اطّلع على جدول الأسعار الاسترشادية وحاسبة التكلفة، واقرأ أدلتنا في السفلتة والصيانة، وتعرّف على
-            خدماتنا في مكة المكرمة والطائف.
+            خدماتنا في مكة المكرمة والطائف وحائل.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <Link
             href="/services/asphalt-paving/pricing"
             className="group relative overflow-hidden rounded-2xl border border-road-500/30 bg-gradient-to-br from-road-500/15 via-white/[0.03] to-transparent p-6 md:p-8 hover:border-road-500/50 transition-all hover:-translate-y-1"

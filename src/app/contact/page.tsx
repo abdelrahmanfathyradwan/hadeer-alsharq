@@ -7,6 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import LeadForm from "@/components/LeadForm";
 import { AnswerBox } from "@/components/ContentBlocks";
 import { createPageMetadata, jsonLdGraph, breadcrumbLd, organizationLd } from "@/lib/seo";
+import { legalRecords } from "@/lib/company";
 import { SITE, absoluteUrl, telHref, whatsappHref } from "@/lib/site";
 import {
   HiOutlineClock,
@@ -83,7 +84,7 @@ export default function ContactPage() {
           <header className="mb-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-road-500/20 bg-road-500/10 px-3.5 py-1.5 text-xs font-semibold text-road-400 mb-4">
               <HiOutlineMapPin className="w-4 h-4" aria-hidden="true" />
-              جدة • مكة المكرمة • الطائف
+              جدة • مكة المكرمة • الطائف • حائل
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-6 text-balance">
               تواصل معنا: اطلب معاينة مجانية وعرض سعر مكتوب
@@ -150,8 +151,9 @@ export default function ContactPage() {
                     <HiOutlineShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-road-400" aria-hidden="true" />
                     <span className="text-asphalt-200 leading-relaxed">
                       <span className="block font-semibold text-white mb-0.5">بيانات الشركة</span>
-                      شركة هدير الشرق للمقاولات العامة — شركة سعودية مسجلة. تُدرج بيانات السجل التجاري والرقم
-                      الضريبي في العقود والفواتير الرسمية.
+                      {legalRecords.length > 0
+                        ? legalRecords.map((record) => `${record.label}: ${record.value}`).join(" • ")
+                        : "شركة هدير الشرق للمقاولات العامة. اطلب بيانات السجل التجاري والرقم الضريبي قبل التعاقد."}
                     </span>
                   </li>
                 </ul>
@@ -170,7 +172,7 @@ export default function ContactPage() {
           <section className="mt-12">
             <h2 className="text-xl md:text-2xl font-bold text-white mb-2 text-balance">موقعنا على الخريطة</h2>
             <p className="text-sm text-asphalt-400 mb-4">
-              حي المروة، جدة — يسهل الوصول إلينا من طريق الملك عبدالعزيز وطريق المدينة المنورة.
+              {SITE.address.full}
             </p>
             <div className="overflow-hidden rounded-2xl border border-white/10 h-80 md:h-96">
               <iframe
