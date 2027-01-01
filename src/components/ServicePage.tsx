@@ -216,16 +216,16 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
 
           <div className="mt-10 glass-card flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-road-500/20 p-6">
             <div>
-              <h2 className="text-lg font-bold text-white mb-1">تريد معرفة التكلفة التقديرية لمشروعك؟</h2>
+              <h2 className="text-lg font-bold text-white mb-1">تريد معرفة تكلفة مشروعك؟</h2>
               <p className="text-sm text-asphalt-300">
-                اطلع على جدول أسعار 2026 الاسترشادي واستخدم حاسبة التكلفة، ثم اطلب معاينة مجانية داخل جدة.
+                تعرف على العوامل التي تحدد السعر وبنود العرض، ثم اطلب معاينة مجانية داخل جدة.
               </p>
             </div>
             <Link
               href="/services/asphalt-paving/pricing"
               className="shrink-0 rounded-xl bg-gradient-to-r from-road-500 to-road-600 px-5 py-3 text-sm font-bold text-asphalt-950 hover:from-road-400 hover:to-road-500 transition-all"
             >
-              جدول الأسعار والحاسبة
+              عوامل التسعير
             </Link>
           </div>
 

@@ -70,7 +70,7 @@ export default function ServicesPage() {
               </Link>
               . ويمكنك دائماً الاطلاع على{" "}
               <Link href="/services/asphalt-paving/pricing" className="text-road-400 underline underline-offset-4">
-                جدول الأسعار الاسترشادي 2026
+                عوامل التسعير وعرض السعر
               </Link>
               .
             </p>

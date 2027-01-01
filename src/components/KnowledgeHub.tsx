@@ -18,13 +18,13 @@ export default function KnowledgeHub() {
         <div className="text-center max-w-3xl mx-auto mb-10 md:mb-14">
           <span className="inline-flex items-center gap-2 rounded-full bg-road-500/10 border border-road-500/20 px-4 py-1.5 text-xs md:text-sm font-semibold text-road-400 mb-4">
             <HiOutlineBookOpen className="w-4 h-4" aria-hidden="true" />
-            مركز المعرفة والأسعار
+            مركز المعرفة
           </span>
           <h2 className="text-2xl md:text-4xl font-extrabold text-white mb-4 text-balance">
-            أسعار 2026 <span className="gradient-text">وأدلة هندسية</span> تساعدك قبل التنفيذ
+            معلومات <span className="gradient-text">وأدلة هندسية</span> تساعدك قبل التنفيذ
           </h2>
           <p className="text-sm md:text-base text-asphalt-400 leading-relaxed text-pretty">
-            اطّلع على جدول الأسعار الاسترشادية وحاسبة التكلفة، واقرأ أدلتنا في السفلتة والصيانة، وتعرّف على
+            تعرّف على عوامل تسعير السفلتة، واقرأ أدلتنا في السفلتة والصيانة، واطّلع على
             خدماتنا في مكة المكرمة والطائف وحائل.
           </p>
         </div>
@@ -38,13 +38,13 @@ export default function KnowledgeHub() {
               <HiOutlineCalculator className="w-7 h-7" aria-hidden="true" />
             </div>
             <h3 className="text-xl md:text-2xl font-bold text-white mb-2 group-hover:text-road-400 transition-colors">
-              أسعار سفلتة الطرق في جدة 2026
+              كيف يُحسب سعر سفلتة مشروعك؟
             </h3>
             <p className="text-sm md:text-base text-asphalt-300 leading-relaxed mb-6">
-              جدول أسعار حسب السماكة ونوع العمل، عوامل التسعير، وحاسبة تكلفة تقديرية لمشروعك في دقيقة.
+              العوامل التي تحدد التكلفة، وبنود عرض السعر، وخطوات طلب المعاينة لمشروعك.
             </p>
             <span className="inline-flex items-center gap-2 text-sm font-bold text-road-400">
-              استعرض الأسعار
+              اعرف التفاصيل
               <HiOutlineArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
             </span>
           </Link>

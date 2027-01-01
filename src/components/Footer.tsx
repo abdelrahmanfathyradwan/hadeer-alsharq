@@ -18,7 +18,7 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
     { href: "/", label: t.nav.home },
     { href: "/services", label: t.nav.services },
     { href: "/projects", label: t.nav.projects },
-    { href: "/services/asphalt-paving/pricing", label: "أسعار السفلتة 2026" },
+    { href: "/services/asphalt-paving/pricing", label: "اطلب عرض سعر" },
     { href: "/about", label: t.nav.about },
     { href: "/blog", label: t.nav.blog },
     { href: "/contact", label: t.nav.contact },
@@ -27,7 +27,7 @@ export default function Footer({ locale = "ar" }: { locale?: Locale }) {
 
   const serviceLinks = [
     ...servicesData.map((service) => ({ label: service.name, href: service.path })),
-    { label: "أسعار سفلتة الطرق 2026", href: "/services/asphalt-paving/pricing" },
+    { label: "عوامل تسعير السفلتة", href: "/services/asphalt-paving/pricing" },
   ];
 
   return (

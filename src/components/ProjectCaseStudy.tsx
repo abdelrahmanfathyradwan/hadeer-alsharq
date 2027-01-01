@@ -66,6 +66,7 @@ export default function ProjectCaseStudy({ project }: { project: ProjectCase }) 
             </p>
           </header>
 
+          {project.images.length > 0 && (
           <section aria-label="معرض صور المشروع" className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
             {project.images.map((image, index) => (
               <figure
@@ -83,6 +84,7 @@ export default function ProjectCaseStudy({ project }: { project: ProjectCase }) 
               </figure>
             ))}
           </section>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <aside className="md:col-span-1">

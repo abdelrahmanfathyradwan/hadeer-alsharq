@@ -88,7 +88,7 @@ export default function About({ locale = "ar", as = "h2" }: { locale?: Locale; a
                 </div>
                 <div className="relative aspect-square rounded-2xl overflow-hidden">
                   <Image
-                    src="/7.jpeg"
+                    src="/18.jpeg"
                     alt="Infrastructure development project by Hadeer Al Sharq"
                     fill
                     className="object-cover"

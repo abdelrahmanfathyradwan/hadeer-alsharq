@@ -156,7 +156,7 @@ export const projectsData: ProjectCase[] = [
       { label: "نوع المشروع", value: "مخطط سكني" },
       { label: "الخدمة", value: "سفلتة طرق" },
     ],
-    images: gallery([7, 8, 9], "أعمال طرق حائل"),
+    images: [],
     updatedAt: UPDATED,
     keywords: ["مشروع طرق حائل", "سفلتة مخطط سكني", "رصف شوارع حائل"],
   },

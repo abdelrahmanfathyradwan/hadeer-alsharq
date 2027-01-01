@@ -13,45 +13,47 @@ import {
   HiChevronRight,
 } from "react-icons/hi2";
 
-const allImages = Array.from({ length: 29 }, (_, i) => i + 1);
+const allImages = [1, 2, 3, 4, 5, 6, ...Array.from({ length: 20 }, (_, i) => i + 10)];
 
-const imageAlts = [
-  "طاقم فرش أسفلت أثناء العمل — هدير الشرق",
-  "مدحلة تدمك أسفلت جديد بجوار حواجز — هدير الشرق",
-  "طريق بعد فرش الأسفلت — هدير الشرق",
-  "عمال ومعدات دمك في موقع طريق — هدير الشرق",
-  "شارع بعد رصف الأسفلت — هدير الشرق",
-  "طريق مسفلت مع فتحة تصريف — هدير الشرق",
-  "طريق جبلي بخط جانبي أصفر — هدير الشرق",
-  "رصيف وطريق بعد دهان الخطوط — هدير الشرق",
-  "منحنى طريق بخط أصفر — هدير الشرق",
-  "شاحنة رش مواد لاصقة MC1 وRC2 — هدير الشرق",
-  "علامات سرعة 30 وكلمة SLOW على الطريق — هدير الشرق",
-  "ممر مشاة مضاء ليلاً — هدير الشرق",
-  "خطوط عبور مشاة بيضاء — هدير الشرق",
-  "طريق ممتد بعد السفلتة — هدير الشرق",
-  "مداحل وشاحنة في ساحة رصف — هدير الشرق",
-  "فراشة أسفلت وعمال أثناء الفرش — هدير الشرق",
-  "ماكينة كشط أسفلت — هدير الشرق",
-  "مدحلة حديدية على سطح أسفلت — هدير الشرق",
-  "مداحل مطاطية أثناء الدمك — هدير الشرق",
-  "شاحنة توريد وفراشة أسفلت — هدير الشرق",
-  "مدحلة وعامل على طبقة أسفلت جديدة — هدير الشرق",
-  "معدات فوق سطح أسفلت مكشوط — هدير الشرق",
-  "أرض مسوّاة قبل الرصف — هدير الشرق",
-  "ممر ملون بالأحمر والأصفر — هدير الشرق",
-  "موقف سيارات بعد التخطيط — هدير الشرق",
-  "ممر مشاة على أسفلت جديد — هدير الشرق",
-  "مداحل مطاطية وحديدية في الموقع — هدير الشرق",
-  "ماكينة تعمل بجوار خط الطريق — هدير الشرق",
-  "عامل يفحص طريقاً بعد الرصف — هدير الشرق",
-];
+const imageAlts: Record<number, string> = {
+  1: "طاقم فرش أسفلت أثناء العمل — هدير الشرق",
+  2: "مدحلة تدمك أسفلت جديد بجوار حواجز — هدير الشرق",
+  3: "طريق بعد فرش الأسفلت — هدير الشرق",
+  4: "عمال ومعدات دمك في موقع طريق — هدير الشرق",
+  5: "شارع بعد رصف الأسفلت — هدير الشرق",
+  6: "طريق مسفلت مع فتحة تصريف — هدير الشرق",
+  10: "شاحنة رش مواد لاصقة MC1 وRC2 — هدير الشرق",
+  11: "علامات سرعة 30 وكلمة SLOW على الطريق — هدير الشرق",
+  12: "ممر مشاة مضاء ليلاً — هدير الشرق",
+  13: "خطوط عبور مشاة بيضاء — هدير الشرق",
+  14: "طريق ممتد بعد السفلتة — هدير الشرق",
+  15: "مداحل وشاحنة في ساحة رصف — هدير الشرق",
+  16: "فراشة أسفلت وعمال أثناء الفرش — هدير الشرق",
+  17: "ماكينة كشط أسفلت — هدير الشرق",
+  18: "مدحلة حديدية على سطح أسفلت — هدير الشرق",
+  19: "مداحل مطاطية أثناء الدمك — هدير الشرق",
+  20: "شاحنة توريد وفراشة أسفلت — هدير الشرق",
+  21: "مدحلة وعامل على طبقة أسفلت جديدة — هدير الشرق",
+  22: "معدات فوق سطح أسفلت مكشوط — هدير الشرق",
+  23: "أرض مسوّاة قبل الرصف — هدير الشرق",
+  24: "ممر ملون بالأحمر والأصفر — هدير الشرق",
+  25: "موقف سيارات بعد التخطيط — هدير الشرق",
+  26: "ممر مشاة على أسفلت جديد — هدير الشرق",
+  27: "مداحل مطاطية وحديدية في الموقع — هدير الشرق",
+  28: "ماكينة تعمل بجوار خط الطريق — هدير الشرق",
+  29: "عامل يفحص طريقاً بعد الرصف — هدير الشرق",
+};
 
 export default function Gallery({ locale = "ar" }: { locale?: Locale }) {
   const t = translations[locale];
   const dir = t.dir;
   const [showAll, setShowAll] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
+
+  const showNext = (step: 1 | -1) =>
+    setLightbox((current) =>
+      current === null ? null : allImages[(allImages.indexOf(current) + step + allImages.length) % allImages.length],
+    );
 
   const visibleImages = showAll ? allImages : allImages.slice(0, 12);
 
@@ -83,7 +85,7 @@ export default function Gallery({ locale = "ar" }: { locale?: Locale }) {
             >
               <Image
                 src={`/${imgNum}.jpeg`}
-                alt={imageAlts[imgNum - 1]}
+                alt={imageAlts[imgNum]}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 33vw"
@@ -117,7 +119,7 @@ export default function Gallery({ locale = "ar" }: { locale?: Locale }) {
               >
                 <Image
                   src={`/${imgNum}.jpeg`}
-                  alt={imageAlts[imgNum - 1]}
+                  alt={imageAlts[imgNum]}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                   sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 16vw"
@@ -162,7 +164,7 @@ export default function Gallery({ locale = "ar" }: { locale?: Locale }) {
           <div className="relative w-full max-w-5xl aspect-[4/3] rounded-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
             <Image
               src={`/${lightbox}.jpeg`}
-              alt={imageAlts[lightbox - 1]}
+              alt={imageAlts[lightbox]}
               fill
               className="object-contain"
               sizes="90vw"
@@ -174,7 +176,7 @@ export default function Gallery({ locale = "ar" }: { locale?: Locale }) {
             className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
             onClick={(e) => {
               e.stopPropagation();
-              setLightbox((prev) => (prev && prev > 1 ? prev - 1 : 29));
+              showNext(-1);
             }}
           >
             <HiChevronLeft className="w-5 h-5" />
@@ -183,14 +185,14 @@ export default function Gallery({ locale = "ar" }: { locale?: Locale }) {
             className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
             onClick={(e) => {
               e.stopPropagation();
-              setLightbox((prev) => (prev && prev < 29 ? prev + 1 : 1));
+              showNext(1);
             }}
           >
             <HiChevronRight className="w-5 h-5" />
           </button>
           {/* Image counter */}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-asphalt-950/70 backdrop-blur-sm rounded-full text-sm text-white/70">
-            {lightbox} / 29
+            {allImages.indexOf(lightbox) + 1} / {allImages.length}
           </div>
         </div>
       )}

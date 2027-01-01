@@ -92,7 +92,7 @@ export const translations = {
           title: "أعمال طرق - حائل",
           description: "تطوير وسفلتة شبكات الطرق في منطقة حائل لخدمة السكان.",
           partner: "تطوير البنية التحتية",
-          images: [7, 8, 9],
+          images: [],
         },
         {
           title: "سفلتة - الطائف",
@@ -292,7 +292,7 @@ export const translations = {
           title: "Road Works – Hail",
           description: "Developing and paving road networks in the Hail region to enhance connectivity.",
           partner: "Infrastructure Development",
-          images: [7, 8, 9],
+          images: [],
         },
         {
           title: "Asphalt – Taif",

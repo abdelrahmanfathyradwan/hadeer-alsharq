@@ -6,31 +6,30 @@ import FloatingButtons from "@/components/FloatingButtons";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqSection from "@/components/FaqSection";
-import PriceCalculator from "@/components/PriceCalculator";
 import { AnswerBox, CtaBand, DataTable, LinkPills } from "@/components/ContentBlocks";
 import {
   PRICING_PATH,
   pricingFactors,
   pricingFaqs,
-  pricingTables,
+  quoteTable,
 } from "@/lib/pricing";
 import { createServiceMetadata, serviceLd } from "@/lib/seo";
 import { formatArabicDate } from "@/lib/site";
-import { HiOutlineCheckCircle, HiOutlineExclamationTriangle } from "react-icons/hi2";
+import { HiOutlineCheckCircle } from "react-icons/hi2";
 
 const UPDATED = "2027-01-01";
 
 export const metadata: Metadata = createServiceMetadata({
-  title: "أسعار سفلتة الطرق في جدة 2026 | جدول التكلفة وحاسبة التقدير — هدير الشرق",
+  title: "تكلفة سفلتة الطرق في جدة | عوامل التسعير وطلب عرض سعر — هدير الشرق",
   description:
-    "أسعار سفلتة الطرق والمواقف في جدة لعام 2026: سعر متر الأسفلت حسب السماكة، أسعار الصيانة والتخطيط، عوامل التسعير، وحاسبة تكلفة تقديرية. أسعار استرشادية محدثة.",
+    "ما الذي يحدد تكلفة سفلتة الطرق والمواقف في جدة؟ تعرف على عوامل التسعير وبنود عرض السعر وخطوات المعاينة، واطلب عرضاً مكتوباً لمشروعك من هدير الشرق.",
   path: PRICING_PATH,
-  ogTitle: "أسعار سفلتة الطرق في جدة 2026",
+  ogTitle: "تكلفة سفلتة الطرق في جدة",
   keywords: [
-    "أسعار سفلتة الطرق في جدة",
-    "سعر متر الأسفلت في جدة 2026",
+    "تكلفة سفلتة الطرق في جدة",
+    "عرض سعر سفلتة",
     "تكلفة سفلتة مواقف السيارات",
-    "أسعار الأسفلت جدة",
+    "عوامل تسعير الأسفلت",
   ],
 });
 
@@ -38,14 +37,14 @@ const crumbs = [
   { name: "الرئيسية", href: "/" },
   { name: "خدماتنا", href: "/services" },
   { name: "سفلتة الطرق بجدة", href: "/services/asphalt-paving" },
-  { name: "أسعار سفلتة الطرق 2026", href: PRICING_PATH },
+  { name: "عوامل التسعير وعرض السعر", href: PRICING_PATH },
 ];
 
 export default function PricingPage() {
   const jsonLd = serviceLd({
-    serviceName: "سفلتة الطرق في جدة — أسعار 2026",
+    serviceName: "سفلتة الطرق في جدة — طلب عرض سعر",
     description:
-      "جدول أسعار استرشادية لسفلتة الطرق والمواقف والصيانة في جدة لعام 2026، مع حاسبة تكلفة تقديرية وعوامل التسعير.",
+      "عوامل تسعير سفلتة الطرق والمواقف والصيانة في جدة، وبنود عرض السعر وخطوات طلبه.",
     path: PRICING_PATH,
     crumbs: crumbs.map((crumb) => ({ name: crumb.name, path: crumb.href })),
     faqs: pricingFaqs,
@@ -59,50 +58,33 @@ export default function PricingPage() {
 
       <main id="main" className="pt-24 pb-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[...crumbs.slice(0, 2), { name: "سفلتة طرق بجدة", href: "/services/asphalt-paving" }, { name: "أسعار 2026" }]} />
+          <Breadcrumbs items={[...crumbs.slice(0, 2), { name: "سفلتة طرق بجدة", href: "/services/asphalt-paving" }, { name: "عرض السعر" }]} />
 
           <header className="mb-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-road-500/20 bg-road-500/10 px-3.5 py-1.5 text-xs font-semibold text-road-400 mb-4">
-              تحديث ديسمبر 2026 — أسعار استرشادية
+              السعر يُحدد بعد المعاينة
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-6 text-balance">
-              أسعار سفلتة الطرق في جدة 2026: جدول تفصيلي وحاسبة تقديرية
+              تكلفة سفلتة الطرق في جدة: كيف يُحسب سعر مشروعك؟
             </h1>
 
             <AnswerBox>
-              تبدأ أسعار سفلتة الطرق في جدة لعام 2026 من 38–55 ريالاً للمتر المربع لرصف سطحي 5 سم، ومن 52–72
-              ريالاً لطبقة 7 سم، وتتراوح التكلفة بين 85 و140 ريالاً للمتر المربع عند التنفيذ الكامل مع الحفر
-              والبيسكورس. جميع الأرقام استرشادية وغير شاملة ضريبة القيمة المضافة 15%، ويُحدد السعر النهائي بعد
-              المعاينة المجانية.
+              تعتمد تكلفة سفلتة الطرق في جدة على مساحة المشروع، وسماكة الأسفلت ونوع الخلطة، وحالة الأرض والحاجة
+              إلى حفر وبيسكورس، والمسافة من مصنع الخلط، والأعمال المساندة مثل التصريف والتخطيط. لذلك لا نعلن سعراً
+              ثابتاً للمتر، بل نعاين الموقع ثم نقدم عرضاً مكتوباً يوضح الكميات والسماكات وسعر كل بند قبل بدء التنفيذ.
             </AnswerBox>
 
             <p className="text-xs sm:text-sm text-asphalt-400">
               آخر تحديث: <time dateTime={UPDATED}>{formatArabicDate(UPDATED)}</time>
-              <span aria-hidden="true"> • </span>
-              مراجعة فنية: الإدارة الهندسية بشركة هدير الشرق
             </p>
           </header>
 
-          <div className="mb-10 flex items-start gap-3 rounded-2xl border border-amber-500/25 bg-amber-500/[0.07] p-5 text-sm leading-relaxed text-amber-100">
-            <HiOutlineExclamationTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
-            <p>
-              الأسعار في الجداول أدناه استرشادية للسوق في جدة لعام 2026 ومبنية على قراءة عروض ومشاريع منفذة
-              لمختلف الأحجام، وهي غير شاملة ضريبة القيمة المضافة. السعر النهائي يتحدد بعد معاينة الموقع ومراجعة
-              حالة الطبقة القائمة والكميات المطلوبة.
+          <section>
+            <h2 className="text-2xl font-bold text-road-400 mb-2 text-balance">كيف يُقاس كل بند في عرض السعر؟</h2>
+            <p className="text-sm text-asphalt-400 mb-2">
+              استخدم هذا الجدول لمراجعة أي عرض يصلك والتأكد من أن كل بند مكتوب بوحدته وكميته.
             </p>
-          </div>
-
-          <section className="space-y-10">
-            {pricingTables.map((table) => (
-              <div key={table.title}>
-                <h2 className="text-2xl font-bold text-road-400 mb-2 text-balance">{table.title}</h2>
-                {table.note && <p className="text-sm text-asphalt-400 mb-2">{table.note}</p>}
-                <DataTable
-                  head={table.head}
-                  rows={table.rows.map((row) => [row.item, row.unit, row.low, row.high, row.note])}
-                />
-              </div>
-            ))}
+            <DataTable head={quoteTable.head} rows={quoteTable.rows} />
           </section>
 
           <section className="mt-14">
@@ -124,17 +106,6 @@ export default function PricingPage() {
                 </div>
               ))}
             </div>
-          </section>
-
-          <section className="mt-14" id="calculator">
-            <h2 className="text-2xl font-bold text-road-400 mb-2 text-balance">
-              احسب التكلفة التقديرية لمشروعك الآن
-            </h2>
-            <p className="text-asphalt-300 leading-relaxed mb-6">
-              اختر نوع العمل وأدخل المساحة للحصول على نطاق سعري استرشادي فوري، ثم أرسله معنا عبر واتساب للحصول
-              على عرض سعر نهائي بعد المعاينة.
-            </p>
-            <PriceCalculator />
           </section>
 
           <section className="mt-14">
@@ -181,9 +152,9 @@ export default function PricingPage() {
                 description: "ترميم الحفر وسد التشققات والكشط",
               },
               {
-                label: "تقرير تكلفة السفلتة 2026",
+                label: "دليل تكلفة السفلتة 2026",
                 href: "/blog/asphalt-paving-cost-jeddah-2026",
-                description: "النطاقات والعوامل وكيف تقرأ عرض السعر",
+                description: "العوامل وكيف تقرأ عرض السعر",
               },
               {
                 label: "مشروع سفلتة وحفريات 12 كم",
@@ -200,14 +171,14 @@ export default function PricingPage() {
 
           <FaqSection
             items={pricingFaqs}
-            title="الأسئلة الشائعة حول أسعار السفلتة في جدة"
+            title="الأسئلة الشائعة حول تكلفة السفلتة في جدة"
             intro="إجابات مباشرة عن أكثر ما يسأل عنه العملاء قبل طلب عرض السعر."
           />
 
           <CtaBand
             title="اطلب عرض سعر مكتوباً لمشروعك"
             text="معاينة مجانية داخل جدة، ورفع مساحي، وعرض سعر مفصل ببنود واضحة. أو اتصل بنا مباشرة على 0565633240."
-            whatsappMessage="مرحباً، اطلعت على صفحة الأسعار وأرغب في عرض سعر لمشروع سفلتة."
+            whatsappMessage="مرحباً، أرغب في عرض سعر لمشروع سفلتة."
           />
 
           <p className="mt-6 text-center text-xs text-asphalt-500">

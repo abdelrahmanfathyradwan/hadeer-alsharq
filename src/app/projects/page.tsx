@@ -56,7 +56,7 @@ export default function ProjectsPage() {
             </Link>{" "}
             أو اطلع على{" "}
             <Link href="/services/asphalt-paving/pricing" className="text-road-400 underline underline-offset-4">
-              الأسعار الاسترشادية 2026
+              عوامل التسعير وعرض السعر
             </Link>
             .
           </p>

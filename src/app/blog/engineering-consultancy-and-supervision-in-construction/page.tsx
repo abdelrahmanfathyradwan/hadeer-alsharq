@@ -21,7 +21,7 @@ const ARTICLE_HEADLINE =
   "أهمية الاستشارات الهندسية والإشراف الفني في نجاح مشاريع المقاولات والبنية التحتية";
 const ARTICLE_DESCRIPTION =
   "تعرف على أهمية الاستشارات الهندسية والإشراف الفني في نجاح مشاريع المقاولات والبنية التحتية، ودور التخطيط ومراقبة الجودة في تحسين نتائج التنفيذ.";
-const ARTICLE_IMAGE = "https://www.hadeer-alsharq.com/7.jpeg";
+const ARTICLE_IMAGE = "https://www.hadeer-alsharq.com/29.jpeg";
 
 export const metadata: Metadata = {
   title: ARTICLE_TITLE,
@@ -233,7 +233,7 @@ export default function EngineeringConsultancyArticlePage() {
           {/* Featured Image */}
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
             <Image
-              src="/7.jpeg"
+              src="/29.jpeg"
               alt="أعمال البنية التحتية وتخطيط الطرق في مشاريع المقاولات"
               fill
               priority

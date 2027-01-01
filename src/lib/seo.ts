@@ -56,7 +56,7 @@ export function organizationLd() {
       url: absoluteUrl(SITE.logoUrl),
       caption: SITE.name,
     },
-    image: [absoluteUrl("/5.jpeg"), absoluteUrl("/4.jpeg"), absoluteUrl("/7.jpeg")],
+    image: [absoluteUrl("/5.jpeg"), absoluteUrl("/4.jpeg"), absoluteUrl("/18.jpeg")],
     telephone: SITE.phones[0].intl,
     address: {
       "@type": "PostalAddress",
@@ -121,7 +121,7 @@ export function organizationLd() {
         { name: "أعمال البنية التحتية", path: "/services/infrastructure-works" },
         { name: "سفلتة مواقف السيارات", path: "/services/parking-paving" },
         { name: "صيانة وإصلاح الطرق", path: "/services/road-maintenance" },
-        { name: "أسعار سفلتة الطرق 2026", path: "/services/asphalt-paving/pricing" },
+        { name: "عوامل تسعير السفلتة", path: "/services/asphalt-paving/pricing" },
       ].map((item) => ({
         "@type": "Offer",
         itemOffered: {
@@ -254,7 +254,7 @@ export function projectLd({
       name,
       description,
       url,
-      image: images.map((image) => absoluteUrl(image)),
+      ...(images.length > 0 ? { image: images.map((image) => absoluteUrl(image)) } : {}),
       genre: projectType,
       locationCreated: {
         "@type": "Place",
@@ -279,13 +279,17 @@ export function projectLd({
       })),
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
     },
-    {
-      "@type": "ImageGallery",
-      "@id": `${url}#gallery`,
-      name: `معرض صور ${name}`,
-      image: images.map((image) => absoluteUrl(image)),
-      about: { "@id": `${url}#project` },
-    },
+    ...(images.length > 0
+      ? [
+          {
+            "@type": "ImageGallery",
+            "@id": `${url}#gallery`,
+            name: `معرض صور ${name}`,
+            image: images.map((image) => absoluteUrl(image)),
+            about: { "@id": `${url}#project` },
+          },
+        ]
+      : []),
     breadcrumbLd([
       { name: "الرئيسية", path: "/" },
       { name: "مشاريعنا", path: "/projects" },

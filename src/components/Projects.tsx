@@ -34,14 +34,20 @@ export default function Projects({ locale = "ar", as = "h2" }: { locale?: Locale
               className="group glass-card rounded-2xl overflow-hidden hover:border-road-500/30 transition-all duration-500 hover:-translate-y-1 opacity-100 translate-y-0"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={`/${project.images[0]}.jpeg`}
-                  alt={`${project.title} - مشروع سفلتة طرق في السعودية`}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  loading="lazy"
-                />
+                {project.images.length > 0 ? (
+                  <Image
+                    src={`/${project.images[0]}.jpeg`}
+                    alt={`${project.title} - مشروع سفلتة طرق في السعودية`}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-asphalt-800 to-asphalt-950">
+                    <Image src="/images/emblem-light.png" alt="" width={150} height={72} className="h-auto w-36 opacity-30" />
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-asphalt-950/90 via-asphalt-950/20 to-transparent" />
 
                 {i === 2 && (
@@ -50,10 +56,12 @@ export default function Projects({ locale = "ar", as = "h2" }: { locale?: Locale
                   </span>
                 )}
 
+                {project.images.length > 0 && (
                 <div className="absolute top-3 left-3 flex items-center gap-1 px-2.5 py-1 bg-asphalt-950/60 backdrop-blur-sm rounded-full text-xs text-white/80">
                   <HiOutlinePhoto className="w-3.5 h-3.5" />
                   {project.images.length}
                 </div>
+                )}
 
                 <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5">
                   <h3 className="text-base md:text-lg font-bold text-white mb-1 group-hover:text-road-400 transition-colors">

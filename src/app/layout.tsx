@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     "صيانة طرق جدة",
     "أعمال البنية التحتية جدة",
     "مقاولات عامة جدة",
-    "أسعار سفلتة الطرق في جدة",
+    "تكلفة سفلتة الطرق في جدة",
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,

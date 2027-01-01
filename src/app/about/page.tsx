@@ -346,9 +346,9 @@ export default function AboutPage() {
                 description: service.answerFirst.split(". ").slice(0, 1).join(". "),
               })),
               {
-                label: "أسعار سفلتة الطرق 2026",
+                label: "عوامل تسعير السفلتة",
                 href: "/services/asphalt-paving/pricing",
-                description: "جدول الأسعار الاسترشادي وحاسبة التكلفة",
+                description: "بنود عرض السعر وخطوات طلبه",
               },
               {
                 label: "دراسات حالة المشاريع",

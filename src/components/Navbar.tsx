@@ -34,7 +34,7 @@ export default function Navbar({ locale = "ar" }: { locale?: Locale }) {
     { href: "/", label: t.nav.home },
     { href: "/services", label: t.nav.services },
     { href: "/projects", label: t.nav.projects },
-    { href: "/services/asphalt-paving/pricing", label: locale === "ar" ? "الأسعار" : "Pricing" },
+    { href: "/services/asphalt-paving/pricing", label: locale === "ar" ? "عرض السعر" : "Get a Quote" },
     { href: "/about", label: t.nav.about },
     { href: "/blog", label: t.nav.blog },
     { href: "/contact", label: t.nav.contact },
